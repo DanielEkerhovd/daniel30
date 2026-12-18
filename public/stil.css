@@ -558,3 +558,78 @@ nav.faner a.pille:focus-visible{outline-color:var(--krem)}
 .kal-knapp:focus-visible{outline:3px solid var(--morkbrun);outline-offset:3px}
 @media (min-width:900px){.kal-rader{grid-template-columns:1fr 1fr;gap:28px}}
 @media (min-width:900px){.kal-rader{grid-template-columns:1fr}}
+
+/* ===== Spacing: éin felles skala =====
+   --s1 4 · --s2 8 · --s3 12 · --s4 16 · --s5 24 · --s6 32 · --s7 48 · --s8 64
+   Regel: meir luft over ei overskrift enn under. Tett innan ei gruppe, god avstand mellom grupper.
+   --band er indre luft i kvart fargeband, lik over og under. */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--band:56px;--meny:calc(72px + env(safe-area-inset-bottom))}
+@media (min-width:900px){:root{--band:88px;--meny:0px}}
+html{scrollbar-gutter:stable}
+
+/* Svarskjemaet: fast breidde, uansett ja eller nei */
+#svarskjema:not([hidden]){align-items:stretch}
+#skjema{width:100%}
+@media (min-width:900px){#svarskjema:not([hidden]){display:block}}
+
+/* Band */
+.felt{padding-block:var(--band)}
+.boge-pynt{padding-bottom:calc(var(--band) + 116px)}
+.felt.slutt{padding-bottom:calc(var(--band) + var(--meny))}
+#svar .felt,#gjester .felt{margin-top:var(--s6);padding-top:var(--band);padding-bottom:calc(var(--band) + var(--meny))}
+.takk{padding-bottom:calc(var(--s8) + var(--meny))}
+@media (min-width:900px){.boge-pynt{padding-bottom:calc(var(--band) + 170px)}#svar .felt,#gjester .felt{margin-top:var(--s7)}}
+
+/* Overskrifter: luft over, tett under */
+.felt h2{margin:0 0 var(--s5)}
+.felt h2+.ingress{margin-top:calc(-1 * var(--s2))}
+.ingress{margin-bottom:var(--s5)}
+h3{margin:0 0 var(--s2)}
+.kalender{margin-top:var(--s7)}
+.kalender h3{margin:0 0 var(--s3)}
+.kal-rad p{margin:0 0 var(--s3)}
+
+/* Kort og grupper */
+.val-liste{gap:var(--s4);margin-top:var(--s5)}
+.opt{padding:var(--s5) var(--s5) var(--s4)}
+.opt p{margin:var(--s2) 0 0}
+.opt-topp{gap:var(--s3)}
+.merke-pille{margin:0 0 var(--s3)!important}
+.lyd,.lyd.regel{margin-top:var(--s4)}
+.dagenfor{margin-top:var(--s5)}
+.felt .side{margin-top:var(--s7)}
+.todelt>div+div:not(.side):not(.val-liste){margin-top:var(--s7)}
+@media (min-width:900px){
+  .val-liste.tre{gap:var(--s5);margin-top:var(--s6)}
+  .todelt.jamn{gap:0 var(--s6);margin-top:var(--s6)}
+  .felt .side{margin-top:calc(clamp(44px,11vw,72px) + var(--s5))}
+  .todelt>div+div:not(.side):not(.val-liste){margin-top:0}
+}
+
+/* Knappar og lenkjer i rad: jamne mellomrom */
+.handlingar{gap:var(--s2) var(--s5);margin-top:var(--s4)}
+.kal-knappar,.knapprad{gap:var(--s3)}
+.knapprad{margin-top:var(--s4)}
+
+/* Skjema: tett innan eit felt, luft mellom gruppene */
+#skjema fieldset{margin-top:var(--s7)}
+#skjema fieldset:first-child{margin-top:0}
+label{margin:var(--s4) 0 var(--s2)}
+.kryss{margin:var(--s3) 0 0}
+.radar .kryss,.val label,.bussar label{margin:0}
+.hjelp{margin:var(--s2) 0 0}
+.feil{margin:var(--s2) 0 0}
+.leggtil{margin-top:var(--s3)}
+.send{margin-top:var(--s7)}
+.nei-melding{margin-top:var(--s4)}
+
+/* Takkeside, Kven kjem og admin */
+.samandrag{margin:var(--s5) 0}
+.store{margin-top:var(--s5)}
+.verktoy{margin:var(--s8) 0 var(--s4)}
+.fot,.felt .fot{margin-top:var(--s7)}
+
+/* Lange ord i overskrifter skal ikkje brekke midt i ordet på smale mobilar */
+.felt h2{font-size:clamp(34px,10.2vw,72px)}
+.temastad h2{font-size:clamp(64px,17vw,120px)}
+.temastad h2.adr{font-size:clamp(40px,10vw,64px)}
