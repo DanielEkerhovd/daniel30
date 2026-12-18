@@ -531,3 +531,16 @@ body:not([data-r=admin]) :is(.plakat h1,#svar h1,#gjester h1,.takk h1){text-shad
 
 /* Felle for spam-robotar (skjult) */
 .honning{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Meny: Festen, Kven kjem og «Meld deg på» som pille i same stil som svarknappen */
+nav.faner a.pille{align-self:center;justify-self:center;display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px 8px;padding:0 16px;border-radius:999px;background:var(--gul);color:var(--morkbrun);opacity:1;font-family:var(--disp);font-weight:400;font-size:17px;line-height:1;white-space:nowrap;text-decoration:none}
+nav.faner a.pille:hover{background:var(--krem);color:var(--morkbrun)}
+@media (max-width:899px){nav.faner div{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;padding-right:10px}nav.faner a.pille{margin:6px 0 6px 4px;padding:0 14px;font-size:16px}}
+nav.faner a.pille[aria-current=page]{color:var(--morkbrun);box-shadow:0 0 0 3px var(--krem)}
+nav.faner a:focus-visible{outline:3px solid var(--gul);outline-offset:3px}
+nav.faner a.pille:focus-visible{outline-color:var(--krem)}
+@media (min-width:900px){
+  nav.faner a.pille[data-r]{display:flex;min-height:46px;margin:0;padding:0 24px;font-size:19px;color:var(--morkbrun);text-decoration:none;border-radius:999px}
+  nav.faner a.pille[data-r]:hover{color:var(--morkbrun);text-decoration:none}
+  nav.faner a.pille[data-r][aria-current=page]{color:var(--morkbrun);font-weight:400;text-decoration:none;box-shadow:0 0 0 3px var(--krem)}
+}
