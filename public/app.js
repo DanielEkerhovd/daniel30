@@ -117,7 +117,7 @@ $("skjema").addEventListener("submit",e=>{
   if(!kjem){$("feil-kjem").textContent="Vel om du kjem eller ikkje.";feil??=document.querySelector("#kjem-ja+label")}
   personar.forEach((p,i)=>{if(!p.namn.trim()){const f=$("namn-"+i);f.setAttribute("aria-invalid","true");$("feil-namn-"+i).textContent=i?"Skriv namnet på følgjet, eller fjern det.":"Skriv namnet ditt.";feil??=f}});
   const ep=$("epost").value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ep)&&!(adminModus&&!ep)){$("epost").setAttribute("aria-invalid","true");$("feil-epost").textContent="Skriv ein e-postadresse vi kan nå deg på, til dømes kari@epost.no.";feil??=$("epost")}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ep)&&!(adminModus&&!ep)){$("epost").setAttribute("aria-invalid","true");$("feil-epost").textContent="Skriv ein e-postadresse me kan nå deg på, til dømes kari@epost.no.";feil??=$("epost")}
   else{$("epost").removeAttribute("aria-invalid");$("feil-epost").textContent=""}
   if(feil){feil.focus?.();feil.scrollIntoView({block:"center"});return}
   const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:p.vis})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},epost:ep,anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
@@ -147,7 +147,7 @@ function visTakk(s){
   const ja=s.kjem==="ja";
   $("takk").innerHTML=`
     <h1>${ja?`Takk, ${esc(fn)}.<br>Sjåast på låven.`:`Takk for svaret, ${esc(fn)}.`}</h1>
-    ${ja?'<div data-fig></div><p style="text-align:center;color:var(--mjuk);font-size:14px">Trykk på Daniel.</p>':'<p style="margin-top:14px">Synd du ikkje kan kome. Vi skal skåle for deg.</p>'}
+    ${ja?'<div data-fig></div><p style="text-align:center;color:var(--mjuk);font-size:14px">Trykk på Daniel.</p>':'<p style="margin-top:14px">Synd du ikkje kan kome. Me skal skåle for deg.</p>'}
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja?"Kjem":"Kjem ikkje"}</b></li>
       <li><span>${ja?"Kven":"Namn"}</span><b>${s.personar.map(p=>esc(p.namn)).join(", ")}</b></li>
@@ -182,7 +182,7 @@ $("finnform").addEventListener("submit",async e=>{
   $("finnfeil").textContent="";
   const gammal=mitt;mitt={id:m[1],nokkel:m[2]};
   try{await opneMitt();skriv("d30-mitt",mitt);$("finnlenkje").value=""}
-  catch(e){mitt=gammal;$("finnfeil").textContent=e.status===404?"Vi fann ikkje noko svar med denne lenkja.":e.melding}
+  catch(e){mitt=gammal;$("finnfeil").textContent=e.status===404?"Me fann ikkje noko svar med denne lenkja.":e.melding}
 });
 
 /* gjester og admin */
