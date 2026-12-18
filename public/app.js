@@ -1,7 +1,7 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BUSSAR=[["16.30","Rosendal Fjordhotell til låven"],["00.30","Låven til hotellet"],["02.00","Låven til hotellet"]];
+const BUSSAR=[["16.30","Til festen"],["00.30","Heim"],["02.00","Heim, seint"]];
 const SOVE=["Rosendal Fjordhotell","Turisthotellet","Ønskjer plass på tunet","Telt i hagen","Ordnar sjølv","Treng hjelp"];
 const koyrTekst=k=>[k?.dit&&"til festen",k?.heim&&"heim"].filter(Boolean).join(" og ");
 const BID={"16.30":"b1630","00.30":"b0030","02.00":"b0200"};
@@ -50,7 +50,7 @@ function figur(el){
 document.querySelectorAll("[data-fig]").forEach(figur);
 
 /* kalender */
-$("kalender").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Daniel 30")+"&dates=20270529T170000/20270530T020000&ctz=Europe/Oslo&location="+encodeURIComponent("Guddalstunet, Guddal, 5472 Seimsfoss")+"&details="+encodeURIComponent("Skyss frå Rosendal Fjordhotell 16.30. Tilbake frå låven 00.30 og 02.00.");
+$("kalender").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Daniel 30")+"&dates=20270529T170000/20270530T020000&ctz=Europe/Oslo&location="+encodeURIComponent("Guddalstunet, Guddal, 5472 Seimsfoss")+"&details="+encodeURIComponent("Samkøyring til festen rundt 16.30, og heim rundt 00.30 og 02.00. Sei frå i svaret om du treng skyss eller kan køyre.");
 
 /* personar i skjemaet */
 let personar=[], redigerer=null, adminModus=false;

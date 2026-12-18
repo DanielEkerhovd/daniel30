@@ -23,7 +23,7 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 
 Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må du endre det andre òg:
 
-- **Skyss-tider:** programmet (Kvelden), bussane i svarskjemaet (`id="b1630"` osv.) og `BUSSAR` øvst i `app.js`. Nye tider treng òg ein linje i `BID` rett under.
+- **Samkøyringstider:** programmet (Kvelden), skyss-vala i svarskjemaet (`id="b1630"` osv.) og `BUSSAR` øvst i `app.js`. Nye tider treng òg ein linje i `BID` rett under.
 - **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik.
 - **Kalenderlenkja:** dato, klokkeslett og adresse står i `app.js` under `/* kalender */`.
 - **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre.
