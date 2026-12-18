@@ -15,7 +15,7 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 
 - **Framsida, toppen:** tittel, dato, stad og svarknappen.
 - **Kvelden:** festprogrammet laurdag med klokkeslett og kalenderknappar.
-- **Kom innom dagen før:** fredag 28. mai, eige gult band rett under Kvelden.
+- **Kom innom dagen før:** fredag 28. mai, gul boks til høgre for Kvelden (under på mobil).
 - **Overnatting, Skyss, Mat og drikke, Underhaldning:** kvar sin del.
 - **Tema og adresse:** i bandet rett under toppen (`class="felt rosa temastad"`).
 - **Ingen gåver:** øvst i svarskjemaet, i same avsnitt som svarfristen.
