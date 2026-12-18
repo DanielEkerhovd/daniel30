@@ -565,3 +565,4 @@ nav.faner a.pille:focus-visible{outline-color:var(--krem)}
 .kal-knapp:focus-visible{outline:3px solid var(--morkbrun);outline-offset:3px}
 @media (min-width:900px){.dagar{grid-template-columns:1fr 1fr;gap:28px}.kal-rader{grid-template-columns:1fr 1fr;gap:28px}}
 @media (max-width:899px){.dag .prog li{grid-template-columns:88px minmax(0,1fr)!important;gap:10px}.dag .prog time{font-size:30px}}
+@media (min-width:900px){.kal-rader{grid-template-columns:1fr}}

@@ -29,7 +29,7 @@ Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må 
 - **Svarfristen (1. mai):** står øvst i svarskjemaet i `index.html`.
 - **Kontaktpersonar:** nedst på framsida, under «Spørsmål?». Telefonnummeret står både i teksten og i `href="tel:..."`.
 - **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik, òg i `SOVE` i `src/worker.js`. Valet «Anna» har eit eige tekstfelt (`id="soveanna"`).
-- **Kalenderknappane:** under Programmet i `index.html` (Google-lenkjene) og filene i `public/kalender/` (Apple, Outlook og andre). Endrar du dato, tid eller stad, endre begge.
+- **Kalenderknappane:** under Programmet i `index.html` (Google-lenkjene) og fila `public/kalender/laurdag-29-mai.ics` (Apple, Outlook og andre). Berre festen har kalenderknappar. Endrar du dato, tid eller stad, endre begge.
 - **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre. Gjestene oppgir ikkje e-post. Vil dei endre svaret eller melde seg av, sender dei ei melding, og du endrar eller slettar svaret på admin-sida.
 
 ## Sjå endringane før du publiserer
