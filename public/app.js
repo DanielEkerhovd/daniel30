@@ -59,10 +59,11 @@ function teiknPersonar(){
       <div class="topp"><b>${i?"Følgje "+i:"Deg"}</b>${i?`<button class="lenkje" type="button" data-fjern="${i}">Fjern</button>`:""}</div>
       <label for="namn-${i}">Namn</label>
       <input type="text" id="namn-${i}" data-f="namn" value="${esc(p.namn)}" autocomplete="${i?"off":"name"}">
+      <p class="hjelp">Kjem du, blir namnet vist på Kven kjem.</p>
       <p class="feil" id="feil-namn-${i}"></p>
       <div class="berrejap"><label for="allergi-${i}">Allergiar, intoleransar eller kosthald</label>
       <input type="text" id="allergi-${i}" data-f="allergi" value="${esc(p.allergi)}" placeholder="Til dømes gluten, nøtter eller vegetar">
-      <label class="kryss"><input type="checkbox" id="vis-${i}" data-f="vis" ${p.vis?"checked":""}>Vis namnet på gjestelista</label></div>
+</div>
     </div>`).join("");
 }
 $("personar").addEventListener("input",e=>{
@@ -114,7 +115,7 @@ $("skjema").addEventListener("submit",e=>{
   if(!kjem){$("feil-kjem").textContent="Vel om du kjem eller ikkje.";feil??=document.querySelector("#kjem-ja+label")}
   personar.forEach((p,i)=>{if(!p.namn.trim()){const f=$("namn-"+i);f.setAttribute("aria-invalid","true");$("feil-namn-"+i).textContent=i?"Skriv namnet på følgjet, eller fjern det.":"Skriv namnet ditt.";feil??=f}});
   if(feil){feil.focus?.();feil.scrollIntoView({block:"center"});return}
-  const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:p.vis})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
+  const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:true})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
   sendSvar(s);
 });
 async function sendSvar(s){
@@ -218,8 +219,8 @@ $("nygjest").onclick=e=>{e.preventDefault();adminModus=true;location.hash="svar"
 async function kopier(tekst,st,ok){try{await navigator.clipboard.writeText(tekst);$(st).textContent=ok}catch{$(st).textContent="Fekk ikkje kopiert. Merk teksten og kopier han sjølv."}setTimeout(()=>$(st).textContent="",4000)}
 $("kopiercsv").onclick=()=>{
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Vis på lista","Anna","Bidrag"]];
-  svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",p.vis?"Ja":"Nei",i?"":s.anna,i?"":s.bidrag||""])));
+  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Anna","Bidrag"]];
+  svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",i?"":s.anna,i?"":s.bidrag||""])));
   kopier(rader.map(r=>r.map(q).join(",")).join("\n"),"csvstatus","CSV er kopiert. Lim inn i eit rekneark.");
 };
 

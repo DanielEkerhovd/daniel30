@@ -63,7 +63,7 @@ function vask(inn) {
   const kjem = inn.kjem;
   if (kjem !== "ja" && kjem !== "nei") throw "Vel om du kjem eller ikkje.";
   if (!Array.isArray(inn.personar) || inn.personar.length < 1 || inn.personar.length > 8) throw "Svaret må ha mellom éin og åtte personar.";
-  const personar = inn.personar.map((p) => ({ namn: tekst(p?.namn, 80), allergi: tekst(p?.allergi, 200), vis: p?.vis !== false }));
+  const personar = inn.personar.map((p) => ({ namn: tekst(p?.namn, 80), allergi: tekst(p?.allergi, 200), vis: true }));
   if (personar.some((p) => !p.namn)) throw "Alle må ha namn.";
   const ja = kjem === "ja";
   return {
@@ -121,13 +121,13 @@ async function api(request, env) {
 
   if (sti.startsWith("/api/admin/") && !admin) return feil(401, "admin", "Krev admin.");
 
-  /* Gjestelista: berre namn som har bedt om å visast, og talet på dei som kjem. */
+  /* Gjestelista: alle namn som har svart ja, og talet på dei som kjem. */
   if (sti === "/api/gjester" && m === "GET") {
     const { results } = await env.DB.prepare("SELECT data FROM svar WHERE kjem = 'ja'").all();
     const alle = results.map((r) => JSON.parse(r.data));
     return json({
       pers: alle.reduce((n, s) => n + s.personar.length, 0),
-      namn: alle.flatMap((s) => s.personar.filter((p) => p.vis).map((p) => p.namn)),
+      namn: alle.flatMap((s) => s.personar.map((p) => p.namn)),
     });
   }
 
