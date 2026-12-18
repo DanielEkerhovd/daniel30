@@ -188,13 +188,13 @@ $("finnform").addEventListener("submit",async e=>{
 /* gjester og admin */
 function tal(){const ja=svar.filter(s=>s.kjem==="ja");return{pers:ja.reduce((n,s)=>n+s.personar.length,0),nei:svar.filter(s=>s.kjem==="nei").length,svar:svar.length,ja}}
 function teiknGjester(){
-  if(!gjester){const v=gjestefeil?esc(gjestefeil):"Hentar gjestelista …";$("gjesteliste").innerHTML=`<p style="margin-top:14px">${v}</p>`;$("kjemkort").innerHTML=`<p>${v}</p>`;return}
+  if(!gjester){const v=gjestefeil?esc(gjestefeil):"Hentar gjestelista …";$("gjesteliste").innerHTML=`<p style="margin-top:14px">${v}</p>`;if($("kjemkort"))$("kjemkort").innerHTML=`<p>${v}</p>`;return}
   const namn=[...gjester.namn].sort((a,b)=>a.localeCompare(b,"nn"));
   const t={pers:gjester.pers};
   const liste=t.pers?`<p style="margin-top:14px">${t.pers===1?"Éin har":t.pers+" har"} sagt ja så langt.</p><ul class="store">${namn.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`
     :`<div class="tom"><p>Ingen har svart enno.</p><a class="knapp" href="#svar">Bli den første</a></div>`;
   $("gjesteliste").innerHTML=liste;
-  $("kjemkort").innerHTML=t.pers?`<p>${t.pers===1?"Éin har":t.pers+" har"} sagt ja så langt.</p><ul class="namnliste">${namn.slice(0,12).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><p style="margin-top:12px"><a href="#gjester">Sjå heile lista</a></p>`
+  if($("kjemkort"))$("kjemkort").innerHTML=t.pers?`<p>${t.pers===1?"Éin har":t.pers+" har"} sagt ja så langt.</p><ul class="namnliste">${namn.slice(0,12).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><p style="margin-top:12px"><a href="#gjester">Sjå heile lista</a></p>`
     :`<p>Ingen har svart enno. <a href="#svar">Bli den første</a>.</p>`;
 }
 function teiknAlt(){

@@ -461,6 +461,10 @@ input[type=radio]:checked::after{opacity:1}
 .felt.gul .opt{border:0;background:var(--morkbrun);color:var(--krem)}
 /* mat på rosa: lyse, fylte kort, og regelen i mørkt */
 .felt.rosa .opt{border:0;background:var(--krem)}
+/* underhaldning på oransje: lyse, fylte kort som på rosa */
+.felt.oransje .opt{border:0;background:var(--krem)}
+/* greitt å vite: éi kolonne, kortet ikkje breiare enn teksten */
+.felt.slutt .opt{max-width:560px}
 .felt.rosa .merke-pille.rosa{background:var(--morkbrun);color:var(--gul)}
 .felt.rosa .lyd.regel{background:var(--morkbrun);color:var(--gul)}
 /* bogen frå logoen stikk opp frå nedkanten av det mørke feltet */

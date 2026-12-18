@@ -16,7 +16,8 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 - **Framsida, toppen:** dato, stad og svarknappane.
 - **Kvelden:** programmet med klokkeslett.
 - **Overnatting, Skyss, Mat og drikke, Greitt å vite:** kvar sin del.
-- **Svarskjemaet:** under kommentaren «Svarskjemaet».
+- **Underhaldning:** kort for karaoke, DJ-bord og «Bidra sjølv». Kopier eit `<article>` om du vil leggje til meir.
+- **Svarskjemaet:** under kommentaren «Svarskjemaet». Feltet «Vil du bidra med noko?» (`id="bidrag"`) blir vist berre når gjesten svarar ja. Bidraga ser du i boksen «Underhaldning» på admin-sida og i CSV-en.
 
 ## Ting som må stemme med kvarandre
 
