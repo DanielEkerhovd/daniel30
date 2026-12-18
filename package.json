@@ -5,7 +5,9 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:lokal": "wrangler d1 migrations apply daniel30 --local",
-    "db:prod": "wrangler d1 migrations apply daniel30 --remote"
+    "db:prod": "wrangler d1 migrations apply daniel30 --remote",
+    "deploy:demo": "wrangler deploy --env demo",
+    "db:demo": "wrangler d1 migrations apply daniel30-demo --remote --env demo"
   },
   "devDependencies": {
     "wrangler": "^4.172.0"

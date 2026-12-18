@@ -5,5 +5,16 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "daniel30", "database_id": "18063155-35a7-40ad-a989-5065ae77f3ee", "migrations_dir": "migrations" }
-  ]
+  ],
+  // Demo: eigen Worker og eigen database. Svar her hamnar aldri blant dei ekte.
+  // Publiser med: npm run deploy:demo
+  "env": {
+    "demo": {
+      "name": "daniel30-demo",
+      "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "daniel30-demo", "database_id": "fecdd07f-0dda-49e6-9f93-5a9ce048171e", "migrations_dir": "migrations" }
+      ]
+    }
+  }
 }
