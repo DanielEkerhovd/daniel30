@@ -28,7 +28,7 @@ Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må 
 - **Skyss:** programmet (Kvelden), skyss-vala i svarskjemaet (`id="b1630"` = til festen, `id="b0030"` = heim) og `BUSSAR` øvst i `app.js`. Verdiane (16.30, 00.30) blir lagra i databasen, så endre berre teksten, ikkje verdiane. Når tida for skyss heim er klar, skriv ho i programmet og i teksten ved valet.
 - **Svarfristen (1. mai):** står øvst i svarskjemaet i `index.html`.
 - **Kontaktpersonar:** nedst på framsida, under «Spørsmål?». Telefonnummeret står både i teksten og i `href="tel:..."`.
-- **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik.
+- **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik, òg i `SOVE` i `src/worker.js`. Valet «Anna» har eit eige tekstfelt (`id="soveanna"`).
 - **Kalenderlenkja:** dato, klokkeslett og adresse står i `app.js` under `/* kalender */`.
 - **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre. Gjestene oppgir ikkje e-post. Vil dei endre svaret eller melde seg av, sender dei ei melding, og du endrar eller slettar svaret på admin-sida.
 

@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BUSSAR=[["16.30","Til festen"],["00.30","Heim"],["02.00","Heim (gammalt val)"]];
 const bussTekst=b=>BUSSAR.filter(x=>b?.includes(x[0])).map(x=>x[1]).join(", ");
-const SOVE=["Rosendal Fjordhotell","Turisthotellet","Ønskjer plass på tunet","Telt i hagen","Ordnar sjølv","Treng hjelp"];
+const SOVE=["Rosendal Fjordhotell","Turisthotellet","Ønskjer plass på tunet","Telt i hagen","Ordnar sjølv","Treng hjelp","Anna"];
+const soveTekst=s=>s.sove==="Anna"&&s.sove_anna?"Anna: "+s.sove_anna:s.sove||"";
 const koyrTekst=k=>[k?.dit&&"til festen",k?.heim&&"heim"].filter(Boolean).join(" og ");
 const BID={"16.30":"b1630","00.30":"b0030","02.00":"b0200"};
 
@@ -81,6 +82,8 @@ $("leggtil").onclick=()=>{personar.push(tomPerson());teiknPersonar();$("namn-"+(
 function oppdaterPlass(){$("plassfelt").hidden=!($("koyr-dit").checked||$("koyr-heim").checked)}
 $("koyr-dit").onchange=$("koyr-heim").onchange=oppdaterPlass;
 const soveVal=()=>document.querySelector("input[name=sove]:checked")?.value||"";
+function oppdaterSove(){$("soveannafelt").hidden=soveVal()!=="Anna"}
+document.querySelectorAll("input[name=sove]").forEach(r=>r.addEventListener("change",oppdaterSove));
 function kjemVal(){return document.querySelector("input[name=kjem]:checked")?.value}
 function oppdaterKjem(){
   const nei=kjemVal()==="nei";
@@ -97,7 +100,7 @@ function fyllSkjema(s){
   document.querySelectorAll("input[name=kjem]").forEach(r=>r.checked=s?r.value===s.kjem:false);
   BUSSAR.forEach(([t])=>$(BID[t]).checked=!!s?.buss?.includes(t));
   $("anna").value=s?.anna||"";$("bidrag").value=s?.bidrag||"";
-  document.querySelectorAll("input[name=sove]").forEach(r=>r.checked=!!s&&r.value===s.sove);
+  document.querySelectorAll("input[name=sove]").forEach(r=>r.checked=!!s&&r.value===s.sove);$("soveanna").value=s?.sove_anna||"";oppdaterSove();
   $("opehus").checked=!!s?.opehus;
   $("koyr-dit").checked=!!s?.koyre?.dit;$("koyr-heim").checked=!!s?.koyre?.heim;$("plassar").value=s?.koyre?.plassar||"";oppdaterPlass();
   ["feil-kjem","feil-send"].forEach(i=>$(i).textContent="");
@@ -115,7 +118,7 @@ $("skjema").addEventListener("submit",e=>{
   if(!kjem){$("feil-kjem").textContent="Vel om du kjem eller ikkje.";feil??=document.querySelector("#kjem-ja+label")}
   personar.forEach((p,i)=>{if(!p.namn.trim()){const f=$("namn-"+i);f.setAttribute("aria-invalid","true");$("feil-namn-"+i).textContent=i?"Skriv namnet på følgjet, eller fjern det.":"Skriv namnet ditt.";feil??=f}});
   if(feil){feil.focus?.();feil.scrollIntoView({block:"center"});return}
-  const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:true})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
+  const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:true})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",sove_anna:kjem==="ja"&&soveVal()==="Anna"?$("soveanna").value.trim():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
   sendSvar(s);
 });
 async function sendSvar(s){
@@ -143,7 +146,7 @@ function visTakk(s){
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja?"Kjem":"Kjem ikkje"}</b></li>
       <li><span>${ja?"Kven":"Namn"}</span><b>${s.personar.map(p=>esc(p.namn)).join(", ")}</b></li>
-      ${ja?`<li><span>Innom dagen før</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(s.sove)||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?bussTekst(s.buss):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
+      ${ja?`<li><span>Innom dagen før</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(soveTekst(s))||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?bussTekst(s.buss):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
     </ul>
     <p style="margin-top:24px">Vil du endre svaret eller melde deg av, send ei melding til Daniel eller Amalie på Facebook eller på telefon: Daniel <a href="tel:+4794865253">948&nbsp;65&nbsp;253</a>, Amalie <a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>.</p>
     <div class="handling">
@@ -175,7 +178,7 @@ function teiknAlt(){
   $("bussliste").innerHTML=BUSSAR.map(([tid,kva])=>[tid,kva,t.ja.filter(s=>s.buss.includes(tid)).reduce((n,s)=>n+s.personar.length,0)]).filter(([tid,,n])=>tid!=="02.00"||n).map(([tid,kva,n])=>`<div class="rad"><time>${tid==="16.30"?tid:""}</time><span>${kva}</span><b>${n}</b></div>`).join("").replace(/^/,'<div>')+"</div>";
   const sjof=t.ja.filter(s=>s.koyre?.dit||s.koyre?.heim);
   $("sjoforliste").innerHTML=sjof.length?sjof.map(s=>`<li><b>${esc(s.personar[0].namn)}</b>: kan køyre ${esc(koyrTekst(s.koyre))}${s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt seg som sjåfør enno.</li>`;
-  $("soveliste").innerHTML='<div>'+SOVE.map(v=>{const g=t.ja.filter(s=>s.sove===v);const n=g.reduce((a,s)=>a+s.personar.length,0);return`<div class="rad sove${v==="Treng hjelp"&&n?" hjelp":""}"><span style="grid-column:1/3">${v}${g.length&&v!=="Rosendal Fjordhotell"&&v!=="Turisthotellet"&&v!=="Ordnar sjølv"?`<small>${g.map(s=>esc(s.personar[0].namn)).join(", ")}</small>`:""}</span><b>${n}</b></div>`}).join("")+"</div>";
+  $("soveliste").innerHTML='<div>'+SOVE.map(v=>{const g=t.ja.filter(s=>s.sove===v);const n=g.reduce((a,s)=>a+s.personar.length,0);return`<div class="rad sove${v==="Treng hjelp"&&n?" hjelp":""}"><span style="grid-column:1/3">${v}${g.length&&v!=="Rosendal Fjordhotell"&&v!=="Turisthotellet"&&v!=="Ordnar sjølv"?`<small>${g.map(s=>esc(s.personar[0].namn+(v==="Anna"&&s.sove_anna?": "+s.sove_anna:""))).join(", ")}</small>`:""}</span><b>${n}</b></div>`}).join("")+"</div>";
   const fre=t.ja.filter(s=>s.opehus);const fn=fre.reduce((a,s)=>a+s.personar.length,0);
   $("fredagliste").innerHTML=fre.length?`<li><b>${fn} ${fn===1?"person":"personar"}</b> kjem innom dagen før.</li>`+fre.map(s=>`<li>${s.personar.map(p=>esc(p.namn)).join(", ")}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt at dei kjem innom enno.</li>`;
   const all=t.ja.flatMap(s=>s.personar.filter(p=>p.allergi));
@@ -186,7 +189,7 @@ function teiknAlt(){
     svar.map(s=>`<tr><td><b>${esc(s.personar[0].namn)}</b>${s.personar.length>1?`<small>med ${s.personar.slice(1).map(p=>esc(p.namn)).join(", ")}</small>`:""}${s.bidrag?`<small>Bidrag: ${esc(s.bidrag)}</small>`:""}${s.anna?`<small>«${esc(s.anna)}»</small>`:""}</td>
     <td class="${s.kjem==="ja"?"":"nei"}">${s.kjem==="ja"?'<span class="ja">Kjem</span>':"Kjem ikkje"}</td>
     <td>${bussTekst(s.buss)}${koyrTekst(s.koyre)?`<small>Kan køyre ${esc(koyrTekst(s.koyre))}</small>`:""}</td>
-    <td>${esc(s.sove||"")}</td>
+    <td>${esc(soveTekst(s))}</td>
     <td>${s.personar.filter(p=>p.allergi).map(p=>esc(p.allergi)).join(", ")}</td>
     <td><button class="lenkje" type="button" data-endre="${esc(s.id)}">Endre</button> <button class="lenkje" type="button" data-slett="${esc(s.id)}">Slett</button></td></tr>`).join("")
   }</tbody></table>`:`<div class="tom"><p>Ingen svar enno. Når gjestene svarar, dukkar dei opp her.</p></div>`;
@@ -220,7 +223,7 @@ async function kopier(tekst,st,ok){try{await navigator.clipboard.writeText(tekst
 $("kopiercsv").onclick=()=>{
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Innom dagen før","Kan køyre til festen","Kan køyre heim","Ledige plassar","Anna","Bidrag"]];
-  svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",i?"":s.anna,i?"":s.bidrag||""])));
+  svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":soveTekst(s),s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",i?"":s.anna,i?"":s.bidrag||""])));
   kopier(rader.map(r=>r.map(q).join(",")).join("\n"),"csvstatus","CSV er kopiert. Lim inn i eit rekneark.");
 };
 

@@ -2,7 +2,7 @@
    All tilgangskontroll skjer her. Nettlesaren når aldri databasen direkte. */
 
 const BUSSAR = ["16.30", "00.30", "02.00"];
-const SOVE = ["Rosendal Fjordhotell", "Turisthotellet", "Ønskjer plass på tunet", "Telt i hagen", "Ordnar sjølv", "Treng hjelp"];
+const SOVE = ["Rosendal Fjordhotell", "Turisthotellet", "Ønskjer plass på tunet", "Telt i hagen", "Ordnar sjølv", "Treng hjelp", "Anna"];
 const MAKS_KROPP = 10_000;
 const KVARTER = 15 * 60;
 
@@ -71,6 +71,7 @@ function vask(inn) {
     personar: ja ? personar : personar.slice(0, 1),
     buss: ja && Array.isArray(inn.buss) ? BUSSAR.filter((t) => inn.buss.includes(t)) : [],
     sove: ja && SOVE.includes(inn.sove) ? inn.sove : "",
+    sove_anna: ja && inn.sove === "Anna" ? tekst(inn.sove_anna, 120) : "",
     opehus: ja && inn.opehus === true,
     koyre: ja ? { dit: inn.koyre?.dit === true, heim: inn.koyre?.heim === true, plassar: tekst(inn.koyre?.plassar, 2).replace(/\D/g, "") } : {},
     anna: tekst(inn.anna, 1000),
