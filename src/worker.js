@@ -73,7 +73,7 @@ function vask(inn) {
     sove: ja && SOVE.includes(inn.sove) ? inn.sove : "",
     sove_anna: ja && inn.sove === "Anna" ? tekst(inn.sove_anna, 120) : "",
     opehus: ja && inn.opehus === true,
-    koyre: ja ? { dit: inn.koyre?.dit === true, heim: inn.koyre?.heim === true, plassar: tekst(inn.koyre?.plassar, 2).replace(/\D/g, "") } : {},
+    koyre: ja ? { dit: inn.koyre?.dit === true, heim: inn.koyre?.heim === true, plassar: tekst(inn.koyre?.plassar, 2).replace(/\D/g, ""), seint: inn.koyre?.heim === true ? tekst(inn.koyre?.seint, 40) : "" } : {},
     anna: tekst(inn.anna, 1000),
     bidrag: ja ? tekst(inn.bidrag, 500) : "",
   };
