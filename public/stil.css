@@ -321,9 +321,11 @@ th{border-bottom:3px solid var(--ink)}
 .prog .buss .tittel::after{content:"Skyss";display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;background:var(--rosa);color:var(--brun);font-size:13px;font-weight:800;vertical-align:2px}
 /* typografi: ingen for små tekstar */
 .plakat .info p{font-size:17px}
-.plakat .kleskode{margin:0 0 14px;font-size:17px;line-height:1.5}
-.plakat .kleskode b{color:var(--gul);font-weight:800}
-.plakat .adresse{margin:0 0 18px;font-size:17px;font-weight:600;line-height:1.5}
+.plakat .temaboks{margin:0 0 18px;padding:16px 20px;border-radius:20px;background:var(--krem);color:var(--morkbrun);box-shadow:5px 5px 0 var(--oransje)}
+.plakat .temaboks p{margin:0;font-size:17px;line-height:1.45}
+.plakat .temaboks .tema b{font-family:var(--disp);font-weight:400;font-size:24px;display:block;margin-bottom:2px}
+.plakat .temaboks .adresse{margin-top:10px;padding-top:10px;border-top:2px dotted var(--morkbrun);font-weight:600}
+.plakat .temaboks a{color:var(--morkbrun)}
 .frist,.toppline a{font-size:15px}
 .hjelp,.rad.sove small,.adresser,.proto,.proto .lenkje,.fot{font-size:14px}
 th{font-size:14px}

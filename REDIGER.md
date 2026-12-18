@@ -16,7 +16,7 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 - **Framsida, toppen:** dato, stad, adresse med kartlenkje, parkering og svarknappane.
 - **Kvelden:** programmet med klokkeslett.
 - **Overnatting, Skyss, Mat og drikke, Underhaldning:** kvar sin del.
-- **Kleskoden (disco):** øvst på framsida, under «Det blir discofest».
+- **Tema og adresse:** i boksen øvst på framsida (`class="temaboks"`), over svarknappane.
 - **Ingen gåver:** øvst i svarskjemaet, i same avsnitt som svarfristen.
 - **Underhaldning:** kort for karaoke, DJ-bord og «Bidra sjølv». Kopier eit `<article>` om du vil leggje til meir.
 - **Svarskjemaet:** under kommentaren «Svarskjemaet». Feltet «Vil du bidra med noko?» (`id="bidrag"`) blir vist berre når gjesten svarar ja. Bidraga ser du i boksen «Underhaldning» på admin-sida og i CSV-en.
@@ -26,7 +26,7 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må du endre det andre òg:
 
 - **Skyss:** programmet (Kvelden), skyss-vala i svarskjemaet (`id="b1630"` = til festen, `id="b0030"` = heim) og `BUSSAR` øvst i `app.js`. Verdiane (16.30, 00.30) blir lagra i databasen, så endre berre teksten, ikkje verdiane. Når tida for skyss heim er klar, skriv ho i programmet og i teksten ved valet.
-- **Svarfristen (1. mai):** står to stader i `index.html`, på framsida og øvst i svarskjemaet.
+- **Svarfristen (1. mai):** står øvst i svarskjemaet i `index.html`.
 - **Kontaktpersonar:** nedst på framsida, under «Spørsmål?». Telefonnummeret står både i teksten og i `href="tel:..."`.
 - **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik.
 - **Kalenderlenkja:** dato, klokkeslett og adresse står i `app.js` under `/* kalender */`.
