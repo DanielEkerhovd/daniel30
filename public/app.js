@@ -253,6 +253,7 @@ function ruting(){
 }
 addEventListener("hashchange",()=>{if(behald)behald=false;else if(location.hash==="#svar"&&!adminModus){redigerer=null;$("takk").hidden=true}ruting()});
 teiknAlt();fyllSkjema(null);ruting();hentGjester();
+$("adminlenkje").hidden=!adminpass;
 
 /* ta vare på utkast ved ny versjon */
 const hot=self.claude?.hot;

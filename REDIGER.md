@@ -39,6 +39,10 @@ Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må 
 Opne http://localhost:8787. Gjestene treng ingen kode. Admin-passordet lokalt er ADMINPASSORD i `.dev.vars`.
 Svar du sender lokalt, hamnar berre i den lokale databasen, ikkje hjå dei ekte gjestane.
 
+## Admin-sida
+
+Gå til `/#admin` (til dømes https://daniel30.daniel30.workers.dev/#admin) og skriv admin-passordet. Gjestene ser inga lenkje dit. Når du er logga inn, viser framsida ei lenkje til admin nedst, berre i din nettlesar.
+
 ## Demo
 
 Demoen er ein eigen kopi av sida med eigen database: https://daniel30-demo.daniel30.workers.dev
