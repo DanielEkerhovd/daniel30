@@ -1,0 +1,45 @@
+# Slik endrar du innhaldet
+
+Alt som blir publisert, ligg i `public/`. Mappene `backup/` og `skjermbilete/` blir aldri publiserte.
+
+## Kvar ligg kva
+
+| Fil | Innhald |
+| --- | --- |
+| `public/index.html` | All tekst på sida: overskrifter, tider, adresser, hotell, lenkjer, spørsmåla i svarskjemaet. **Her gjer du det meste.** |
+| `public/app.js` | Logikken: sending av svar, gjesteliste, admin. Inneheld òg nokre tekstar (sjå under). |
+| `public/stil.css` | Fargar, skrift og oppsett. |
+| `public/bilete/` | Dei to dansebileta av Daniel. |
+
+I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Kvelden: programmet». Søk etter namnet på delen (Ctrl+F i VS Code).
+
+- **Framsida, toppen:** dato, stad og svarknappane.
+- **Kvelden:** programmet med klokkeslett.
+- **Overnatting, Skyss, Mat og drikke, Greitt å vite:** kvar sin del.
+- **Svarskjemaet:** under kommentaren «Svarskjemaet».
+
+## Ting som må stemme med kvarandre
+
+Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må du endre det andre òg:
+
+- **Skyss-tider:** programmet (Kvelden), bussane i svarskjemaet (`id="b1630"` osv.) og `BUSSAR` øvst i `app.js`. Nye tider treng òg ein linje i `BID` rett under.
+- **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik.
+- **Kalenderlenkja:** dato, klokkeslett og adresse står i `app.js` under `/* kalender */`.
+- **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre.
+
+## Sjå endringane før du publiserer
+
+    npm run dev
+
+Opne http://localhost:8787. Koden for å kome inn lokalt står i `.dev.vars` (GJESTEKODE). Admin-passordet lokalt er ADMINPASSORD same stad.
+Svar du sender lokalt, hamnar berre i den lokale databasen, ikkje hjå dei ekte gjestane.
+
+## Publiser
+
+    npm run deploy
+
+Ingenting blir publisert før du køyrer denne sjølv. Det som ligg i `public/` akkurat då, blir lagt ut på daniel30.daniel30.workers.dev.
+
+## Angre
+
+Mappa er eit git-repo. I VS Code ser du kva du har endra under «Source Control», og kan angre endringar der. Eldre utgåver av sida ligg òg i `backup/`.

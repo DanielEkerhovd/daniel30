@@ -1,0 +1,13 @@
+{
+  "name": "daniel30",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:lokal": "wrangler d1 migrations apply daniel30 --local",
+    "db:prod": "wrangler d1 migrations apply daniel30 --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.0"
+  }
+}
