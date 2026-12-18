@@ -16,7 +16,7 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 - **Framsida, toppen:** dato, stad, adresse med kartlenkje, parkering og svarknappane.
 - **Kvelden:** programmet med klokkeslett.
 - **Overnatting, Skyss, Mat og drikke, Underhaldning:** kvar sin del.
-- **Tema og adresse:** i boksen øvst på framsida (`class="temaboks"`), over svarknappane.
+- **Tema og adresse:** i bandet rett under toppen (`class="felt rosa temastad"`).
 - **Ingen gåver:** øvst i svarskjemaet, i same avsnitt som svarfristen.
 - **Underhaldning:** kort for karaoke, DJ-bord og «Bidra sjølv». Kopier eit `<article>` om du vil leggje til meir.
 - **Svarskjemaet:** under kommentaren «Svarskjemaet». Feltet «Vil du bidra med noko?» (`id="bidrag"`) blir vist berre når gjesten svarar ja. Bidraga ser du i boksen «Underhaldning» på admin-sida og i CSV-en.
