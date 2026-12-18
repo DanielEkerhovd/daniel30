@@ -522,7 +522,7 @@ body:not([data-r=admin]) :is(.plakat h1,#svar h1,#gjester h1,.takk h1){text-shad
 @media (prefers-reduced-motion:reduce){.tretti::before,.tretti::after{animation:none}}
 
 /* Tema og stad: to like store halvdelar under toppen */
-.temastad .forord{margin:0 0 6px;font-family:var(--tekst);font-weight:500;font-size:clamp(19px,2.4vw,24px);color:var(--morkbrun)}
+.temastad .forord{display:inline-block;margin:0 0 4px;font-family:var(--disp);font-weight:400;font-size:clamp(28px,6.8vw,48px);line-height:1;color:var(--brun);text-shadow:2px 2px 0 var(--krem);transform:rotate(-4deg);transform-origin:left bottom}
 .temastad h2{font-size:clamp(64px,17vw,120px)}
 .temastad h2.adr{font-size:clamp(40px,10vw,64px);line-height:1}
 .temastad h2.adr a{color:inherit;text-decoration-thickness:3px;text-underline-offset:8px}
