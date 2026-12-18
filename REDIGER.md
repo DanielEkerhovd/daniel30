@@ -11,7 +11,7 @@ Alt som blir publisert, ligg i `public/`. Mappene `backup/` og `skjermbilete/` b
 | `public/stil.css` | Fargar, skrift og oppsett. |
 | `public/bilete/` | Dei to dansebileta av Daniel. |
 
-I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Programmet: to likeverdige dagar». Søk etter namnet på delen (Ctrl+F i VS Code).
+I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Programmet: timeplan over to dagar». Søk etter namnet på delen (Ctrl+F i VS Code).
 
 - **Framsida, toppen:** tittel, dato, stad og svarknappen.
 - **Programmet:** fredag og laurdag side om side, med klokkeslett og kalenderknappar.

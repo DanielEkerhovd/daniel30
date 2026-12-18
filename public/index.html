@@ -56,30 +56,29 @@
   </div>
   </div>
 
-  <!-- Programmet: to likeverdige dagar. Endre klokkeslett og punkt her. Skyss-vala må òg stemme med BUSSAR i app.js.
+  <!-- Programmet: timeplan over to dagar. Endre klokkeslett og punkt her. Skyss-vala må òg stemme med BUSSAR i app.js.
        Kalenderknappane: Google-lenkjene står her, Apple/Outlook-fila ligg i public/kalender/. Endrar du tid eller stad, endre begge. -->
   <div class="felt oransje boge-pynt">
   <h2>Programmet</h2>
-  <div class="dagar">
-  <section class="dag">
-    <h3>Fredag 28. mai</h3>
-    <p class="dag-namn">Kom innom dagen før</p>
-    <p class="dag-tid">Heile dagen</p>
-    <p>Kjem du til Rosendal allereie fredagen? Då er du velkomen innom hjå meg heile dagen, både heime og på galleriet. Heilt uformelt, berre kom som du er.</p>
-    <p><b>Guddalstunet 176, 5472 Seimsfoss</b></p>
-    <div class="handlingar"><a class="handl" href="#svar" data-forval="opehus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du kjem innom</a></div>
-  </section>
-  <section class="dag">
-    <h3>Laurdag 29. mai</h3>
-    <p class="dag-namn">Festen</p>
-    <ol class="prog">
-      <li class="buss"><time>16.30</time><span class="hva"><span class="tittel">Samkøyring til festen</span><small>Treng du skyss eller kan du køyre? Sei frå i svaret</small></span></li>
-      <li><time>17.00</time><span class="hva">Låven og baren opnar</span></li>
-      <li><time>18.00</time><span class="hva">Sitjande middag</span></li>
-      <li><time>21.00</time><span class="hva">Dans</span></li>
-      <li class="buss"><time>Natt</time><span class="hva"><span class="tittel">Skyss heim</span><small>Me ordnar skyss heim og kjem tilbake med tider</small></span></li>
-    </ol>
-  </section>
+  <div class="todelt jamn todagar">
+  <div>
+  <h3 class="dagtittel">Fredag 28. mai</h3>
+  <ol class="prog">
+    <li class="heildag"><time>Heile dagen</time><span class="hva"><span class="tittel">Kom innom dagen før</span><small>Kjem du til Rosendal allereie fredagen? Då er du velkomen innom hjå meg heile dagen, både heime og på galleriet. Heilt uformelt, berre kom som du er.</small></span></li>
+    <li><time>Kvar</time><span class="hva">Guddalstunet 176, 5472 Seimsfoss</span></li>
+  </ol>
+  <div class="handlingar"><a class="handl" href="#svar" data-forval="opehus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du kjem innom</a></div>
+  </div>
+  <div>
+  <h3 class="dagtittel">Laurdag 29. mai</h3>
+  <ol class="prog">
+    <li class="buss"><time>16.30</time><span class="hva"><span class="tittel">Samkøyring til festen</span><small>Treng du skyss eller kan du køyre? Sei frå i svaret</small></span></li>
+    <li><time>17.00</time><span class="hva">Låven og baren opnar</span></li>
+    <li><time>18.00</time><span class="hva">Sitjande middag</span></li>
+    <li><time>21.00</time><span class="hva">Dans</span></li>
+    <li class="buss"><time>Natt</time><span class="hva"><span class="tittel">Skyss heim</span><small>Me ordnar skyss heim og kjem tilbake med tider</small></span></li>
+  </ol>
+  </div>
   </div>
   <div class="kalender">
     <h3>Legg i kalenderen</h3>
