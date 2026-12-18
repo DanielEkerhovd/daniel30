@@ -78,6 +78,7 @@ function vask(inn, { krevEpost }) {
     koyre: ja ? { dit: inn.koyre?.dit === true, heim: inn.koyre?.heim === true, plassar: tekst(inn.koyre?.plassar, 2).replace(/\D/g, "") } : {},
     epost,
     anna: tekst(inn.anna, 1000),
+    bidrag: ja ? tekst(inn.bidrag, 500) : "",
   };
 }
 const ut = (rad) => ({ id: rad.id, ...JSON.parse(rad.data), tid: rad.endra });
