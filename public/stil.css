@@ -546,11 +546,14 @@ nav.faner a.pille:focus-visible{outline-color:var(--krem)}
   nav.faner a.pille[data-r][aria-current=page]{color:var(--morkbrun);font-weight:400;text-decoration:none;box-shadow:0 0 0 3px var(--krem)}
 }
 
-/* Programmet: same timeplan over to dagar, og kalenderknappar */
-.dagtittel{font-family:var(--disp);font-weight:400;font-size:clamp(28px,6.5vw,36px);line-height:1.05;margin:22px 0 12px}
-.prog .heildag time{font-size:26px;line-height:1.05}
-.todagar .handlingar{margin-top:6px}
-.todagar .handl{color:var(--morkbrun)}
+/* Kalenderknappar under festprogrammet, og fredag i eige band */
+.dagenfor-band{padding:40px 0 44px}
+.dagenfor-band h2{font-size:clamp(34px,8vw,52px)}
+.dagenfor-band .ingress{max-width:640px}
+.dagenfor-band p{margin:8px 0 0}
+.dagenfor-band .merke-pille{margin-bottom:12px!important}
+.dagenfor-band .handl{color:var(--morkbrun)}
+@media (min-width:900px){.dagenfor-band{padding:56px 0 60px}}
 .kalender{margin-top:28px}
 .kalender h3{font-family:var(--disp);font-weight:400;font-size:clamp(26px,6vw,34px);margin:0 0 10px}
 .kal-rader{display:grid;gap:14px}
