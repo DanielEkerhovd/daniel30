@@ -48,8 +48,6 @@ function figur(el){
 }
 document.querySelectorAll("[data-fig]").forEach(figur);
 
-/* kalender */
-$("kalender").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Daniel 30")+"&dates=20270529T170000/20270530T020000&ctz=Europe/Oslo&location="+encodeURIComponent("Guddalstunet 176, 5472 Seimsfoss")+"&details="+encodeURIComponent("Samkøyring til festen rundt 16.30. Skyss heim kjem me tilbake med tider på. Sei frå i svaret om du treng skyss eller kan køyre.");
 
 /* personar i skjemaet */
 let personar=[], redigerer=null, adminModus=false;

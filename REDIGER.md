@@ -11,10 +11,10 @@ Alt som blir publisert, ligg i `public/`. Mappene `backup/` og `skjermbilete/` b
 | `public/stil.css` | Fargar, skrift og oppsett. |
 | `public/bilete/` | Dei to dansebileta av Daniel. |
 
-I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Kvelden: programmet». Søk etter namnet på delen (Ctrl+F i VS Code).
+I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Programmet: to likeverdige dagar». Søk etter namnet på delen (Ctrl+F i VS Code).
 
 - **Framsida, toppen:** tittel, dato, stad og svarknappen.
-- **Kvelden:** programmet med klokkeslett.
+- **Programmet:** fredag og laurdag side om side, med klokkeslett og kalenderknappar.
 - **Overnatting, Skyss, Mat og drikke, Underhaldning:** kvar sin del.
 - **Tema og adresse:** i bandet rett under toppen (`class="felt rosa temastad"`).
 - **Ingen gåver:** øvst i svarskjemaet, i same avsnitt som svarfristen.
@@ -25,11 +25,11 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 
 Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må du endre det andre òg:
 
-- **Skyss:** programmet (Kvelden), skyss-vala i svarskjemaet (`id="b1630"` = til festen, `id="b0030"` = heim) og `BUSSAR` øvst i `app.js`. Verdiane (16.30, 00.30) blir lagra i databasen, så endre berre teksten, ikkje verdiane. Når tida for skyss heim er klar, skriv ho i programmet og i teksten ved valet.
+- **Skyss:** programmet (laurdag), skyss-vala i svarskjemaet (`id="b1630"` = til festen, `id="b0030"` = heim) og `BUSSAR` øvst i `app.js`. Verdiane (16.30, 00.30) blir lagra i databasen, så endre berre teksten, ikkje verdiane. Når tida for skyss heim er klar, skriv ho i programmet og i teksten ved valet.
 - **Svarfristen (1. mai):** står øvst i svarskjemaet i `index.html`.
 - **Kontaktpersonar:** nedst på framsida, under «Spørsmål?». Telefonnummeret står både i teksten og i `href="tel:..."`.
 - **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik, òg i `SOVE` i `src/worker.js`. Valet «Anna» har eit eige tekstfelt (`id="soveanna"`).
-- **Kalenderlenkja:** dato, klokkeslett og adresse står i `app.js` under `/* kalender */`.
+- **Kalenderknappane:** under Programmet i `index.html` (Google-lenkjene) og filene i `public/kalender/` (Apple, Outlook og andre). Endrar du dato, tid eller stad, endre begge.
 - **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre. Gjestene oppgir ikkje e-post. Vil dei endre svaret eller melde seg av, sender dei ei melding, og du endrar eller slettar svaret på admin-sida.
 
 ## Sjå endringane før du publiserer

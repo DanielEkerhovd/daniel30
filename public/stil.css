@@ -545,3 +545,23 @@ nav.faner a.pille:focus-visible{outline-color:var(--krem)}
   nav.faner a.pille[data-r]:hover{color:var(--morkbrun);text-decoration:none}
   nav.faner a.pille[data-r][aria-current=page]{color:var(--morkbrun);font-weight:400;text-decoration:none;box-shadow:0 0 0 3px var(--krem)}
 }
+
+/* Programmet: to likeverdige dagar og kalenderknappar */
+.dagar{display:grid;gap:18px;margin-top:22px}
+.dag{background:var(--krem);color:var(--morkbrun);border-radius:24px;padding:22px 20px 18px}
+.dag h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,7vw,40px);line-height:1.05;margin:0}
+.dag .dag-namn{margin:4px 0 14px;font-weight:800;font-size:18px}
+.dag .dag-tid{margin:0 0 8px;padding-bottom:10px;border-bottom:2px dotted var(--morkbrun);font-family:var(--disp);font-size:34px;line-height:1}
+.dag p{margin:6px 0 0}
+.dag .handl{color:var(--morkbrun)}
+.dag .prog li:last-child{border-bottom:0!important}
+.kalender{margin-top:28px}
+.kalender h3{font-family:var(--disp);font-weight:400;font-size:clamp(26px,6vw,34px);margin:0 0 10px}
+.kal-rader{display:grid;gap:14px}
+.kal-rad p{margin:0 0 8px;font-weight:800}
+.kal-knappar{display:flex;flex-wrap:wrap;gap:10px}
+.kal-knapp{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--morkbrun);color:var(--gul);font-family:var(--disp);font-size:17px;line-height:1;text-decoration:none;white-space:nowrap}
+.kal-knapp:hover{background:var(--krem);color:var(--morkbrun)}
+.kal-knapp:focus-visible{outline:3px solid var(--morkbrun);outline-offset:3px}
+@media (min-width:900px){.dagar{grid-template-columns:1fr 1fr;gap:28px}.kal-rader{grid-template-columns:1fr 1fr;gap:28px}}
+@media (max-width:899px){.dag .prog li{grid-template-columns:88px minmax(0,1fr)!important;gap:10px}.dag .prog time{font-size:30px}}

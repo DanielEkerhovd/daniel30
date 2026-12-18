@@ -56,29 +56,37 @@
   </div>
   </div>
 
-  <!-- Kvelden: programmet. Endre klokkeslett og punkt her. Skyss-vala må òg stemme med BUSSAR i app.js. -->
+  <!-- Programmet: to likeverdige dagar. Endre klokkeslett og punkt her. Skyss-vala må òg stemme med BUSSAR i app.js.
+       Kalenderknappane: Google-lenkjene står her, Apple/Outlook-filene ligg i public/kalender/. Endrar du tid eller stad, endre begge. -->
   <div class="felt oransje boge-pynt">
-  <div class="todelt">
-  <div>
-  <h2>Kvelden</h2>
-  <ol class="prog">
-    <li class="buss"><time>16.30</time><span class="hva"><span class="tittel">Samkøyring til festen</span><small>Treng du skyss eller kan du køyre? Sei frå i svaret</small></span></li>
-    <li><time>17.00</time><span class="hva">Låven og baren opnar</span></li>
-    <li><time>18.00</time><span class="hva">Sitjande middag</span></li>
-    <li><time>21.00</time><span class="hva">Dans</span></li>
-    <li class="buss"><time>Natt</time><span class="hva"><span class="tittel">Skyss heim</span><small>Me ordnar skyss heim og kjem tilbake med tider</small></span></li>
-  </ol>
-  </div>
-  <div class="side">
-  <article class="opt dagenfor">
-    <p class="merke-pille rosa">Fredag 28. mai</p>
-    <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v11h14V10"/><path d="M9 21v-6h6v6"/></svg><h3>Kom innom dagen før</h3></div>
+  <h2>Programmet</h2>
+  <div class="dagar">
+  <section class="dag">
+    <h3>Fredag 28. mai</h3>
+    <p class="dag-namn">Kom innom dagen før</p>
+    <p class="dag-tid">Heile dagen</p>
     <p>Kjem du til Rosendal allereie fredagen? Då er du velkomen innom hjå meg heile dagen, både heime og på galleriet. Heilt uformelt, berre kom som du er.</p>
     <p><b>Guddalstunet 176, 5472 Seimsfoss</b></p>
     <div class="handlingar"><a class="handl" href="#svar" data-forval="opehus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du kjem innom</a></div>
-  </article>
-  <p style="margin-top:14px"><a id="kalender" href="#" target="_blank" rel="noopener">Legg festen i Google-kalenderen</a></p>
+  </section>
+  <section class="dag">
+    <h3>Laurdag 29. mai</h3>
+    <p class="dag-namn">Festen</p>
+    <ol class="prog">
+      <li class="buss"><time>16.30</time><span class="hva"><span class="tittel">Samkøyring til festen</span><small>Treng du skyss eller kan du køyre? Sei frå i svaret</small></span></li>
+      <li><time>17.00</time><span class="hva">Låven og baren opnar</span></li>
+      <li><time>18.00</time><span class="hva">Sitjande middag</span></li>
+      <li><time>21.00</time><span class="hva">Dans</span></li>
+      <li class="buss"><time>Natt</time><span class="hva"><span class="tittel">Skyss heim</span><small>Me ordnar skyss heim og kjem tilbake med tider</small></span></li>
+    </ol>
+  </section>
   </div>
+  <div class="kalender">
+    <h3>Legg i kalenderen</h3>
+    <div class="kal-rader">
+      <div class="kal-rad"><p>Fredag 28. mai, kom innom</p><div class="kal-knappar"><a class="kal-knapp" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kom%20innom%20hj%C3%A5%20Daniel&amp;dates=20270528/20270529&amp;ctz=Europe/Oslo&amp;location=Guddalstunet%20176%2C%205472%20Seimsfoss&amp;details=Dagen%20f%C3%B8r%20festen.%20Du%20er%20velkomen%20innom%20heile%20dagen%2C%20b%C3%A5de%20heime%20og%20p%C3%A5%20galleriet.%20Heilt%20uformelt." target="_blank" rel="noopener">Google Kalender</a><a class="kal-knapp" href="/kalender/fredag-28-mai.ics" download>Apple, Outlook og andre</a></div></div>
+      <div class="kal-rad"><p>Laurdag 29. mai, festen</p><div class="kal-knappar"><a class="kal-knapp" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Daniel%2030&amp;dates=20270529T170000/20270530T020000&amp;ctz=Europe/Oslo&amp;location=Guddalstunet%20176%2C%205472%20Seimsfoss&amp;details=L%C3%A5ven%20og%20baren%20opnar%2017.00.%20Samk%C3%B8yring%20til%20festen%20rundt%2016.30.%20Skyss%20heim%20kjem%20me%20tilbake%20med%20tider%20p%C3%A5.%20Kleskoden%20er%20disco." target="_blank" rel="noopener">Google Kalender</a><a class="kal-knapp" href="/kalender/laurdag-29-mai.ics" download>Apple, Outlook og andre</a></div></div>
+    </div>
   </div>
   </div>
 
