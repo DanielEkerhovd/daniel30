@@ -1,7 +1,8 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BUSSAR=[["16.30","Til festen"],["00.30","Heim"],["02.00","Heim, seint"]];
+const BUSSAR=[["16.30","Til festen"],["00.30","Heim"],["02.00","Heim (gammalt val)"]];
+const bussTekst=b=>BUSSAR.filter(x=>b?.includes(x[0])).map(x=>x[1]).join(", ");
 const SOVE=["Rosendal Fjordhotell","Turisthotellet","Ønskjer plass på tunet","Telt i hagen","Ordnar sjølv","Treng hjelp"];
 const koyrTekst=k=>[k?.dit&&"til festen",k?.heim&&"heim"].filter(Boolean).join(" og ");
 const BID={"16.30":"b1630","00.30":"b0030","02.00":"b0200"};
@@ -50,7 +51,7 @@ function figur(el){
 document.querySelectorAll("[data-fig]").forEach(figur);
 
 /* kalender */
-$("kalender").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Daniel 30")+"&dates=20270529T170000/20270530T020000&ctz=Europe/Oslo&location="+encodeURIComponent("Guddalstunet, Guddal, 5472 Seimsfoss")+"&details="+encodeURIComponent("Samkøyring til festen rundt 16.30, og heim rundt 00.30 og 02.00. Sei frå i svaret om du treng skyss eller kan køyre.");
+$("kalender").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Daniel 30")+"&dates=20270529T170000/20270530T020000&ctz=Europe/Oslo&location="+encodeURIComponent("Guddalstunet, Guddal, 5472 Seimsfoss")+"&details="+encodeURIComponent("Samkøyring til festen rundt 16.30. Skyss heim kjem me tilbake med tider på. Sei frå i svaret om du treng skyss eller kan køyre.");
 
 /* personar i skjemaet */
 let personar=[], redigerer=null, adminModus=false;
@@ -151,7 +152,7 @@ function visTakk(s){
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja?"Kjem":"Kjem ikkje"}</b></li>
       <li><span>${ja?"Kven":"Namn"}</span><b>${s.personar.map(p=>esc(p.namn)).join(", ")}</b></li>
-      ${ja?`<li><span>Ope hus fredag</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(s.sove)||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?s.buss.join(", "):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
+      ${ja?`<li><span>Ope hus fredag</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(s.sove)||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?bussTekst(s.buss):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
       <li><span>E-post</span><b style="overflow-wrap:anywhere">${esc(s.epost)}</b></li>
     </ul>
     <h2 style="margin-top:28px">Lenkja di</h2>
@@ -201,7 +202,7 @@ function teiknAlt(){
   teiknGjester();
   const t=tal();
   $("oppsum").innerHTML=t.svar?`<b>${t.pers}</b> ${t.pers===1?"person kjem":"personar kjem"}, <b>${t.nei}</b> har sagt nei, <b>${t.svar}</b> svar totalt.`:"Ingen har svart enno.";
-  $("bussliste").innerHTML=BUSSAR.map(([tid,kva])=>`<div class="rad"><time>${tid}</time><span>${kva}</span><b>${t.ja.filter(s=>s.buss.includes(tid)).reduce((n,s)=>n+s.personar.length,0)}</b></div>`).join("").replace(/^/,'<div>')+"</div>";
+  $("bussliste").innerHTML=BUSSAR.map(([tid,kva])=>[tid,kva,t.ja.filter(s=>s.buss.includes(tid)).reduce((n,s)=>n+s.personar.length,0)]).filter(([tid,,n])=>tid!=="02.00"||n).map(([tid,kva,n])=>`<div class="rad"><time>${tid==="16.30"?tid:""}</time><span>${kva}</span><b>${n}</b></div>`).join("").replace(/^/,'<div>')+"</div>";
   const sjof=t.ja.filter(s=>s.koyre?.dit||s.koyre?.heim);
   $("sjoforliste").innerHTML=sjof.length?sjof.map(s=>`<li><b>${esc(s.personar[0].namn)}</b>: kan køyre ${esc(koyrTekst(s.koyre))}${s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt seg som sjåfør enno.</li>`;
   $("soveliste").innerHTML='<div>'+SOVE.map(v=>{const g=t.ja.filter(s=>s.sove===v);const n=g.reduce((a,s)=>a+s.personar.length,0);return`<div class="rad sove${v==="Treng hjelp"&&n?" hjelp":""}"><span style="grid-column:1/3">${v}${g.length&&v!=="Rosendal Fjordhotell"&&v!=="Turisthotellet"&&v!=="Ordnar sjølv"?`<small>${g.map(s=>esc(s.personar[0].namn)).join(", ")}</small>`:""}</span><b>${n}</b></div>`}).join("")+"</div>";
@@ -214,7 +215,7 @@ function teiknAlt(){
   $("tabell").innerHTML=svar.length?`<table class="stack"><thead><tr><th>Namn</th><th>Svar</th><th>Skyss</th><th>Overnatting</th><th>Allergiar</th><th>E-post</th><th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Handling</span></th></tr></thead><tbody>${
     svar.map(s=>`<tr><td><b>${esc(s.personar[0].namn)}</b>${s.personar.length>1?`<small>med ${s.personar.slice(1).map(p=>esc(p.namn)).join(", ")}</small>`:""}${s.bidrag?`<small>Bidrag: ${esc(s.bidrag)}</small>`:""}${s.anna?`<small>«${esc(s.anna)}»</small>`:""}</td>
     <td class="${s.kjem==="ja"?"":"nei"}">${s.kjem==="ja"?'<span class="ja">Kjem</span>':"Kjem ikkje"}</td>
-    <td>${s.buss.join(", ")}${koyrTekst(s.koyre)?`<small>Kan køyre ${esc(koyrTekst(s.koyre))}</small>`:""}</td>
+    <td>${bussTekst(s.buss)}${koyrTekst(s.koyre)?`<small>Kan køyre ${esc(koyrTekst(s.koyre))}</small>`:""}</td>
     <td>${esc(s.sove||"")}</td>
     <td>${s.personar.filter(p=>p.allergi).map(p=>esc(p.allergi)).join(", ")}</td>
     <td style="overflow-wrap:anywhere">${esc(s.epost)}</td>
@@ -258,7 +259,7 @@ $("nygjest").onclick=e=>{e.preventDefault();adminModus=true;location.hash="svar"
 async function kopier(tekst,st,ok){try{await navigator.clipboard.writeText(tekst);$(st).textContent=ok}catch{$(st).textContent="Fekk ikkje kopiert. Merk teksten og kopier han sjølv."}setTimeout(()=>$(st).textContent="",4000)}
 $("kopiercsv").onclick=()=>{
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss 16.30","Skyss 00.30","Skyss 02.00","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Vis på lista","E-post","Anna","Bidrag"]];
+  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Vis på lista","E-post","Anna","Bidrag"]];
   svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",p.vis?"Ja":"Nei",s.epost,i?"":s.anna,i?"":s.bidrag||""])));
   kopier(rader.map(r=>r.map(q).join(",")).join("\n"),"csvstatus","CSV er kopiert. Lim inn i eit rekneark.");
 };
