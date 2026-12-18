@@ -41,7 +41,7 @@ Svar du sender lokalt, hamnar berre i den lokale databasen, ikkje hjå dei ekte 
 
 Demoen er ein eigen kopi av sida med eigen database: https://daniel30-demo.daniel30.workers.dev
 
-- Koden er `demo`. Admin-passordet står i `hemmeleg.txt`.
+- Koden er `guddal30`, same som på den ekte sida. Admin-passordet til demoen står i `hemmeleg.txt`.
 - Svar som blir sende i demoen, hamnar berre i demo-databasen, aldri blant dei ekte svara.
 - Legg ut det som ligg i `public/` no til demoen med:
 
