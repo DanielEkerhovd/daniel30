@@ -7,17 +7,17 @@ const SOVE=["Rosendal Fjordhotell","Turisthotellet","Ønskjer plass på tunet","
 const koyrTekst=k=>[k?.dit&&"til festen",k?.heim&&"heim"].filter(Boolean).join(" og ");
 const BID={"16.30":"b1630","00.30":"b0030","02.00":"b0200"};
 
-/* Prøve: animasjon på «30». Vel med ?30=a/b/c/d, standard er a. ?vel=1 viser knappar for å byte. */
+/* Prøve: animasjon på «30». Vel med ?30=e/f/g, standard er e. ?vel=1 viser knappar for å byte. */
 {
   const q=new URLSearchParams(location.search);
-  const settTretti=v=>{document.documentElement.dataset.tretti=/^[abcd]$/.test(v)?v:"a";document.querySelectorAll("#tretti-vel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===document.documentElement.dataset.tretti))};
+  const settTretti=v=>{document.documentElement.dataset.tretti=/^[efg]$/.test(v)?v:"e";document.querySelectorAll("#tretti-vel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===document.documentElement.dataset.tretti))};
   if(q.get("vel")==="1"){
     const n=document.createElement("div");n.id="tretti-vel";n.setAttribute("aria-label","Vel animasjon på 30");
-    n.innerHTML=["a","b","c","d"].map(v=>`<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join("");
+    n.innerHTML=["e","f","g"].map(v=>`<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join("");
     n.addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;settTretti(v);q.set("30",v);history.replaceState(null,"","?"+q+location.hash)});
     document.body.append(n);
   }
-  settTretti((q.get("30")||"a").toLowerCase());
+  settTretti((q.get("30")||"e").toLowerCase());
 }
 
 /* lagring i nettlesaren */
