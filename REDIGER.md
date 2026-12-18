@@ -13,7 +13,7 @@ Alt som blir publisert, ligg i `public/`. Mappene `backup/` og `skjermbilete/` b
 
 I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Kvelden: programmet». Søk etter namnet på delen (Ctrl+F i VS Code).
 
-- **Framsida, toppen:** dato, stad og svarknappane.
+- **Framsida, toppen:** dato, stad, adresse med kartlenkje, parkering og svarknappane.
 - **Kvelden:** programmet med klokkeslett.
 - **Overnatting, Skyss, Mat og drikke, Greitt å vite:** kvar sin del.
 - **Underhaldning:** kort for karaoke, DJ-bord og «Bidra sjølv». Kopier eit `<article>` om du vil leggje til meir.
