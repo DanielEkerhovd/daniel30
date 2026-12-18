@@ -15,7 +15,6 @@ const skriv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 /* Svara ligg på serveren. Nettlesaren hugsar berre koden og nøkkelen til eige svar. */
 let svar=[];                     // berre fylt for admin
 let gjester=null,gjestefeil="";  // {pers,namn} frå serveren
-let mitt=les("d30-mitt",null);   // {id,nokkel} for svaret frå denne nettlesaren
 let adminpass=null;try{adminpass=sessionStorage.getItem("d30-admin")}catch{}
 async function api(sti,{metode="GET",kropp,nokkel,admin}={}){
   const h={};
@@ -40,7 +39,6 @@ async function hentGjester(){
   teiknGjester();
 }
 async function hentAdmin(){svar=(await api("/api/admin/svar",{admin:true})).svar;teiknAlt();hentGjester()}
-const lenkje=()=>mitt?location.origin+"/?s="+mitt.id+"."+mitt.nokkel:"";
 
 /* figuren */
 const tmpl=$("figur");
@@ -100,12 +98,11 @@ function fyllSkjema(s){
   personar=s?structuredClone(s.personar):[tomPerson()];
   document.querySelectorAll("input[name=kjem]").forEach(r=>r.checked=s?r.value===s.kjem:false);
   BUSSAR.forEach(([t])=>$(BID[t]).checked=!!s?.buss?.includes(t));
-  $("epost").value=s?.epost||"";$("anna").value=s?.anna||"";$("bidrag").value=s?.bidrag||"";
+  $("anna").value=s?.anna||"";$("bidrag").value=s?.bidrag||"";
   document.querySelectorAll("input[name=sove]").forEach(r=>r.checked=!!s&&r.value===s.sove);
   $("opehus").checked=!!s?.opehus;
   $("koyr-dit").checked=!!s?.koyre?.dit;$("koyr-heim").checked=!!s?.koyre?.heim;$("plassar").value=s?.koyre?.plassar||"";oppdaterPlass();
-  ["feil-kjem","feil-epost","feil-send"].forEach(i=>$(i).textContent="");
-  $("epost").removeAttribute("aria-invalid");
+  ["feil-kjem","feil-send"].forEach(i=>$(i).textContent="");
   $("svartittel").textContent=adminModus?(s?"Endre svaret":"Legg til gjest"):(s?"Endre svaret ditt":"Svar på invitasjonen");
   $("svaringress").hidden=adminModus;
   $("sendknapp").textContent=s?"Lagre endringa":"Send svar";
@@ -119,11 +116,8 @@ $("skjema").addEventListener("submit",e=>{
   const kjem=kjemVal();
   if(!kjem){$("feil-kjem").textContent="Vel om du kjem eller ikkje.";feil??=document.querySelector("#kjem-ja+label")}
   personar.forEach((p,i)=>{if(!p.namn.trim()){const f=$("namn-"+i);f.setAttribute("aria-invalid","true");$("feil-namn-"+i).textContent=i?"Skriv namnet på følgjet, eller fjern det.":"Skriv namnet ditt.";feil??=f}});
-  const ep=$("epost").value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ep)&&!(adminModus&&!ep)){$("epost").setAttribute("aria-invalid","true");$("feil-epost").textContent="Skriv ein e-postadresse me kan nå deg på, til dømes kari@epost.no.";feil??=$("epost")}
-  else{$("epost").removeAttribute("aria-invalid");$("feil-epost").textContent=""}
   if(feil){feil.focus?.();feil.scrollIntoView({block:"center"});return}
-  const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:p.vis})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},epost:ep,anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
+  const s={kjem,personar:personar.map(p=>({namn:p.namn.trim(),allergi:p.allergi.trim(),vis:p.vis})),buss:kjem==="ja"?BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked):[],sove:kjem==="ja"?soveVal():"",opehus:kjem==="ja"&&$("opehus").checked,koyre:kjem==="ja"?{dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value.trim()}:{},anna:$("anna").value.trim(),bidrag:kjem==="ja"?$("bidrag").value.trim():""};
   sendSvar(s);
 });
 async function sendSvar(s){
@@ -134,14 +128,11 @@ async function sendSvar(s){
       await api(redigerer?"/api/svar/"+redigerer:"/api/admin/svar",{metode:redigerer?"PUT":"POST",kropp:s,admin:true});
       adminModus=false;location.hash="admin";
     }else{
-      const eige=redigerer&&mitt?.id===redigerer;
-      const d=eige?await api("/api/svar/"+mitt.id,{metode:"PUT",kropp:s,nokkel:mitt.nokkel}):await api("/api/svar",{metode:"POST",kropp:s});
-      if(d.nokkel){mitt={id:d.svar.id,nokkel:d.nokkel};skriv("d30-mitt",mitt)}
+      const d=await api("/api/svar",{metode:"POST",kropp:s});
       hentGjester();visTakk(d.svar);
     }
   }catch(e){
-    if(e.kode==="epost"){$("epost").setAttribute("aria-invalid","true");$("feil-epost").textContent="Denne e-posten har alt svart. Bruk «Allereie svart?» på framsida for å endre svaret.";$("epost").focus()}
-    else $("feil-send").textContent=e.melding;
+    $("feil-send").textContent=e.melding;
   }finally{kn.disabled=false;kn.textContent=tekst}
 }
 
@@ -155,38 +146,17 @@ function visTakk(s){
       <li><span>Svar</span><b>${ja?"Kjem":"Kjem ikkje"}</b></li>
       <li><span>${ja?"Kven":"Namn"}</span><b>${s.personar.map(p=>esc(p.namn)).join(", ")}</b></li>
       ${ja?`<li><span>Ope hus fredag</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(s.sove)||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?bussTekst(s.buss):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
-      <li><span>E-post</span><b style="overflow-wrap:anywhere">${esc(s.epost)}</b></li>
     </ul>
-    <h2 style="margin-top:28px">Lenkja di</h2>
-    <p style="margin-top:8px">Ta vare på denne lenkja. Med ho kan du endre svaret frå kva som helst telefon eller PC. Denne nettlesaren hugsar deg alt.</p>
-    <div class="adresser" style="overflow-wrap:anywhere;margin-top:12px">${esc(lenkje())}</div>
-    <button class="lenkje" type="button" id="kopierlenkje" style="justify-self:start;margin-top:10px">Kopier lenkja</button>
-    <p class="status" id="lenkjestatus" role="status"></p>
+    <p style="margin-top:24px">Vil du endre svaret eller melde deg av, send ei melding til Daniel eller Amalie på Facebook eller på telefon: Daniel <a href="tel:+4794865253">948&nbsp;65&nbsp;253</a>, Amalie <a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>.</p>
     <div class="handling">
       <a class="knapp" href="#festen">Tilbake til festen</a>
-      <button class="lenkje" type="button" id="endre" style="justify-self:start">Endre svaret</button>
     </div>`;
   $("takk").querySelectorAll("[data-fig]").forEach(figur);
-  $("endre").onclick=()=>fyllSkjema(s);
-  $("kopierlenkje").onclick=()=>kopier(lenkje(),"lenkjestatus","Lenkja er kopiert.");
   $("svarskjema").hidden=true;$("takk").hidden=false;
   scrollTo(0,0);$("takk").querySelector("h1").focus?.();
 }
 
-/* finn svar */
 let behald=false;
-function visSkjema(s){fyllSkjema(s);if(location.hash!=="#svar"){behald=true;location.hash="svar"}else ruting()}
-async function opneMitt(){visSkjema((await api("/api/svar/"+mitt.id,{nokkel:mitt.nokkel})).svar)}
-$("altsvart").onclick=()=>{if(mitt)opneMitt().catch(()=>{location.hash="finn"});else location.hash="finn"};
-$("finnform").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const m=$("finnlenkje").value.match(/([0-9a-f]{16})\.([0-9a-f]{32})/);
-  if(!m){$("finnfeil").textContent="Dette ser ikkje ut som lenkja di. Ho sluttar med ein lang kode av tal og bokstavar.";return}
-  $("finnfeil").textContent="";
-  const gammal=mitt;mitt={id:m[1],nokkel:m[2]};
-  try{await opneMitt();skriv("d30-mitt",mitt);$("finnlenkje").value=""}
-  catch(e){mitt=gammal;$("finnfeil").textContent=e.status===404?"Me fann ikkje noko svar med denne lenkja.":e.melding}
-});
 
 /* gjester og admin */
 function tal(){const ja=svar.filter(s=>s.kjem==="ja");return{pers:ja.reduce((n,s)=>n+s.personar.length,0),nei:svar.filter(s=>s.kjem==="nei").length,svar:svar.length,ja}}
@@ -214,25 +184,15 @@ function teiknAlt(){
   $("allergiliste").innerHTML=all.length?all.map(p=>`<li><b>${esc(p.namn)}</b>: ${esc(p.allergi)}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen allergiar meldt.</li>`;
   const bid=t.ja.filter(s=>s.bidrag);
   $("bidragliste").innerHTML=bid.length?bid.map(s=>`<li><b>${esc(s.personar[0].namn)}</b>: ${esc(s.bidrag)}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt eit bidrag enno.</li>`;
-  $("tabell").innerHTML=svar.length?`<table class="stack"><thead><tr><th>Namn</th><th>Svar</th><th>Skyss</th><th>Overnatting</th><th>Allergiar</th><th>E-post</th><th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Handling</span></th></tr></thead><tbody>${
+  $("tabell").innerHTML=svar.length?`<table class="stack"><thead><tr><th>Namn</th><th>Svar</th><th>Skyss</th><th>Overnatting</th><th>Allergiar</th><th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Handling</span></th></tr></thead><tbody>${
     svar.map(s=>`<tr><td><b>${esc(s.personar[0].namn)}</b>${s.personar.length>1?`<small>med ${s.personar.slice(1).map(p=>esc(p.namn)).join(", ")}</small>`:""}${s.bidrag?`<small>Bidrag: ${esc(s.bidrag)}</small>`:""}${s.anna?`<small>«${esc(s.anna)}»</small>`:""}</td>
     <td class="${s.kjem==="ja"?"":"nei"}">${s.kjem==="ja"?'<span class="ja">Kjem</span>':"Kjem ikkje"}</td>
     <td>${bussTekst(s.buss)}${koyrTekst(s.koyre)?`<small>Kan køyre ${esc(koyrTekst(s.koyre))}</small>`:""}</td>
     <td>${esc(s.sove||"")}</td>
     <td>${s.personar.filter(p=>p.allergi).map(p=>esc(p.allergi)).join(", ")}</td>
-    <td style="overflow-wrap:anywhere">${esc(s.epost)}</td>
     <td><button class="lenkje" type="button" data-endre="${esc(s.id)}">Endre</button> <button class="lenkje" type="button" data-slett="${esc(s.id)}">Slett</button></td></tr>`).join("")
   }</tbody></table>`:`<div class="tom"><p>Ingen svar enno. Når gjestene svarar, dukkar dei opp her.</p></div>`;
-  const adr=t.ja.map(s=>s.epost).filter(Boolean);
-  $("adresser").textContent=adr.length?adr.join(", "):"Ingen har sagt ja enno.";
-  oppdaterMailto();
 }
-function oppdaterMailto(){
-  const adr=tal().ja.map(s=>s.epost).filter(Boolean);
-  $("mailto").hidden=!adr.length;
-  $("mailto").href=adr.length?`mailto:?bcc=${encodeURIComponent(adr.join(","))}&subject=${encodeURIComponent($("emne").value)}&body=${encodeURIComponent($("tekst").value)}`:"#admin";
-}
-$("emne").oninput=$("tekst").oninput=oppdaterMailto;
 $("tabell").addEventListener("click",async e=>{
   const b=e.target,sl=b.dataset.slett;
   if(sl){
@@ -261,19 +221,14 @@ $("nygjest").onclick=e=>{e.preventDefault();adminModus=true;location.hash="svar"
 async function kopier(tekst,st,ok){try{await navigator.clipboard.writeText(tekst);$(st).textContent=ok}catch{$(st).textContent="Fekk ikkje kopiert. Merk teksten og kopier han sjølv."}setTimeout(()=>$(st).textContent="",4000)}
 $("kopiercsv").onclick=()=>{
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Vis på lista","E-post","Anna","Bidrag"]];
-  svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",p.vis?"Ja":"Nei",s.epost,i?"":s.anna,i?"":s.bidrag||""])));
+  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Vis på lista","Anna","Bidrag"]];
+  svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",p.vis?"Ja":"Nei",i?"":s.anna,i?"":s.bidrag||""])));
   kopier(rader.map(r=>r.map(q).join(",")).join("\n"),"csvstatus","CSV er kopiert. Lim inn i eit rekneark.");
 };
-$("kopieradr").onclick=()=>kopier(tal().ja.map(s=>s.epost).filter(Boolean).join(", "),"adrstatus","Adressene er kopierte.");
 
 /* inngang */
-let ventarLenkje=false;
-{const p=new URLSearchParams(location.search).get("s")?.match(/^([0-9a-f]{16})\.([0-9a-f]{32})$/);
- if(p){mitt={id:p[1],nokkel:p[2]};skriv("d30-mitt",mitt);history.replaceState(null,"",location.pathname);ventarLenkje=true}}
 function etterInngang(){
   hentGjester();
-  if(ventarLenkje){ventarLenkje=false;opneMitt().catch(()=>{location.hash="finn"})}
 }
 $("kodeform").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -294,7 +249,7 @@ function brukForval(){
   return true;
 }
 /* ruting */
-const VISNINGAR=["festen","svar","finn","gjester","admin"];
+const VISNINGAR=["festen","svar","gjester","admin"];
 function ruting(){
   const inne=!!les("d30-kode",null);
   let r=location.hash.slice(1);
@@ -315,6 +270,6 @@ teiknAlt();fyllSkjema(null);ruting();if(les("d30-kode",null))etterInngang();
 
 /* ta vare på utkast ved ny versjon */
 const hot=self.claude?.hot;
-hot?.snapshot?.(()=>({personar,kjem:kjemVal()||null,buss:BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked),epost:$("epost").value,anna:$("anna").value,bidrag:$("bidrag").value,sove:soveVal(),opehus:$("opehus").checked,dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value}));
-hot?.ready?.(d=>{if(!d?.personar)return;personar=d.personar;teiknPersonar();if(d.kjem)$("kjem-"+d.kjem).checked=true;(d.buss||[]).forEach(t=>$(BID[t]).checked=true);document.querySelectorAll("input[name=sove]").forEach(r=>r.checked=r.value===d.sove);$("opehus").checked=!!d.opehus;$("koyr-dit").checked=!!d.dit;$("koyr-heim").checked=!!d.heim;$("plassar").value=d.plassar||"";oppdaterPlass();$("epost").value=d.epost||"";$("anna").value=d.anna||"";$("bidrag").value=d.bidrag||"";oppdaterKjem()});
+hot?.snapshot?.(()=>({personar,kjem:kjemVal()||null,buss:BUSSAR.map(b=>b[0]).filter(t=>$(BID[t]).checked),anna:$("anna").value,bidrag:$("bidrag").value,sove:soveVal(),opehus:$("opehus").checked,dit:$("koyr-dit").checked,heim:$("koyr-heim").checked,plassar:$("plassar").value}));
+hot?.ready?.(d=>{if(!d?.personar)return;personar=d.personar;teiknPersonar();if(d.kjem)$("kjem-"+d.kjem).checked=true;(d.buss||[]).forEach(t=>$(BID[t]).checked=true);document.querySelectorAll("input[name=sove]").forEach(r=>r.checked=r.value===d.sove);$("opehus").checked=!!d.opehus;$("koyr-dit").checked=!!d.dit;$("koyr-heim").checked=!!d.heim;$("plassar").value=d.plassar||"";oppdaterPlass();$("anna").value=d.anna||"";$("bidrag").value=d.bidrag||"";oppdaterKjem()});
 }

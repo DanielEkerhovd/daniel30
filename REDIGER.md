@@ -13,7 +13,7 @@ Alt som blir publisert, ligg i `public/`. Mappene `backup/` og `skjermbilete/` b
 
 I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til dømes «Kvelden: programmet». Søk etter namnet på delen (Ctrl+F i VS Code).
 
-- **Framsida, toppen:** dato, stad, adresse med kartlenkje, parkering og svarknappane.
+- **Framsida, toppen:** tittel, dato, stad og svarknappen.
 - **Kvelden:** programmet med klokkeslett.
 - **Overnatting, Skyss, Mat og drikke, Underhaldning:** kvar sin del.
 - **Tema og adresse:** i bandet rett under toppen (`class="felt rosa temastad"`).
@@ -30,7 +30,7 @@ Nokre tekstar står både i `index.html` og i `app.js`. Endrar du det eine, må 
 - **Kontaktpersonar:** nedst på framsida, under «Spørsmål?». Telefonnummeret står både i teksten og i `href="tel:..."`.
 - **Overnatting:** svaralternativa i skjemaet (`name="sove"`) og `SOVE` øvst i `app.js`. Teksten i `value="..."` må vere lik.
 - **Kalenderlenkja:** dato, klokkeslett og adresse står i `app.js` under `/* kalender */`.
-- **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre.
+- **Takkesida og feilmeldingar:** står i `app.js`. Søk etter teksten du vil endre. Gjestene oppgir ikkje e-post. Vil dei endre svaret eller melde seg av, sender dei ei melding, og du endrar eller slettar svaret på admin-sida.
 
 ## Sjå endringane før du publiserer
 

@@ -49,7 +49,6 @@
     <div data-fig></div>
     <div class="handling">
       <a class="knapp" href="#svar">Svar på invitasjonen</a>
-      <button class="knapp roleg" type="button" id="altsvart">Allereie svart? Endre svaret ditt</button>
     </div>
   </div>
 
@@ -236,7 +235,7 @@
           <input type="radio" name="kjem" id="kjem-nei" value="nei"><label for="kjem-nei">Nei, dessverre</label>
         </div>
         <p class="feil" id="feil-kjem"></p>
-        <p class="nei-melding" id="nei-melding" hidden>Så synd. Skriv namnet og e-posten din, så veit me at du har svart.</p>
+        <p class="nei-melding" id="nei-melding" hidden>Så synd. Skriv namnet ditt, så veit me at du har svart.</p>
       </fieldset>
 
       <fieldset>
@@ -295,10 +294,6 @@
 
       <fieldset>
         <legend>Til slutt</legend>
-        <label for="epost">E-post</label>
-        <input type="email" id="epost" autocomplete="email" aria-describedby="epost-hjelp">
-        <p class="hjelp" id="epost-hjelp">Me brukar ho berre til å nå deg om festen.</p>
-        <p class="feil" id="feil-epost"></p>
         <label for="anna">Noko anna me bør vite?</label>
         <textarea id="anna" placeholder="Til dømes om du treng hjelp med overnatting"></textarea>
       </fieldset>
@@ -308,19 +303,6 @@
     </form>
   </div>
   <div id="takk" class="takk" hidden></div>
-</section>
-
-<!-- Finn svaret mitt -->
-<section id="finn" class="app" hidden>
-  <div class="toppline"><a href="#festen" class="logolenkje"><span class="logo" role="img" aria-label="Daniel 30"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg></span></a><a href="#festen">Til festen</a></div>
-  <h1 style="font-size:clamp(52px,14vw,84px);margin-top:26px">Endre svaret ditt</h1>
-  <p style="margin-top:12px">Opne lenkja du fekk då du svarte, eller lim ho inn her. Har du ho ikkje lenger, gje Daniel ein lyd, så endrar han svaret for deg.</p>
-  <form id="finnform" class="felt krem" novalidate>
-    <label for="finnlenkje">Lenkja di</label>
-    <input type="text" id="finnlenkje" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <p class="feil" id="finnfeil" role="alert"></p>
-    <button class="knapp">Finn svaret</button>
-  </form>
 </section>
 
 <!-- Gjester -->
@@ -362,21 +344,6 @@
   <p class="status" id="csvstatus" role="status"></p>
   <div id="tabell"></div>
 
-  <div class="melding">
-    <h2>E-post til alle som kjem</h2>
-    <p>Adressene til alle som har sagt ja:</p>
-    <div class="adresser" id="adresser"></div>
-    <label for="emne">Emne</label>
-    <input type="text" id="emne">
-    <label for="tekst">Tekst</label>
-    <textarea id="tekst" style="min-height:160px"></textarea>
-    <div class="knapprad">
-      <a class="knapp" id="mailto" href="#">Opne i e-postprogrammet</a>
-      <button class="lenkje" type="button" id="kopieradr">Kopier adressene</button>
-    </div>
-    <p class="hjelp">Knappen opnar eit nytt brev med alle adressene i blindkopi. Sida sender ingenting sjølv.</p>
-    <p class="status" id="adrstatus" role="status"></p>
-  </div>
 
   </div>
 </section>

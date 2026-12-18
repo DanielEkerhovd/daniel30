@@ -59,15 +59,13 @@ function tekst(v, maks) {
   return typeof v === "string" ? v.trim().slice(0, maks) : "";
 }
 /* Gjer om det nettlesaren sender til eit reint svar, eller kastar ei feilmelding. */
-function vask(inn, { krevEpost }) {
+function vask(inn) {
   if (!inn || typeof inn !== "object") throw "Svaret manglar.";
   const kjem = inn.kjem;
   if (kjem !== "ja" && kjem !== "nei") throw "Vel om du kjem eller ikkje.";
   if (!Array.isArray(inn.personar) || inn.personar.length < 1 || inn.personar.length > 8) throw "Svaret må ha mellom éin og åtte personar.";
   const personar = inn.personar.map((p) => ({ namn: tekst(p?.namn, 80), allergi: tekst(p?.allergi, 200), vis: p?.vis !== false }));
   if (personar.some((p) => !p.namn)) throw "Alle må ha namn.";
-  const epost = tekst(inn.epost, 200).toLowerCase();
-  if (epost ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost) : krevEpost) throw "Skriv ein gyldig e-postadresse.";
   const ja = kjem === "ja";
   return {
     kjem,
@@ -76,7 +74,6 @@ function vask(inn, { krevEpost }) {
     sove: ja && SOVE.includes(inn.sove) ? inn.sove : "",
     opehus: ja && inn.opehus === true,
     koyre: ja ? { dit: inn.koyre?.dit === true, heim: inn.koyre?.heim === true, plassar: tekst(inn.koyre?.plassar, 2).replace(/\D/g, "") } : {},
-    epost,
     anna: tekst(inn.anna, 1000),
     bidrag: ja ? tekst(inn.bidrag, 500) : "",
   };
@@ -91,17 +88,12 @@ async function les(request) {
 
 async function lagre(env, id, s, nokkelHash) {
   const t = new Date().toISOString();
-  try {
-    if (nokkelHash !== undefined) {
-      await env.DB.prepare("INSERT INTO svar (id, nokkel, epost, kjem, data, oppretta, endra) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)")
-        .bind(id, nokkelHash, s.epost || null, s.kjem, JSON.stringify(s), t).run();
-    } else {
-      await env.DB.prepare("UPDATE svar SET epost = ?2, kjem = ?3, data = ?4, endra = ?5 WHERE id = ?1")
-        .bind(id, s.epost || null, s.kjem, JSON.stringify(s), t).run();
-    }
-  } catch (e) {
-    if (String(e?.message ?? e).includes("UNIQUE")) return feil(409, "epost", "Denne e-posten har alt svart.");
-    throw e;
+  if (nokkelHash !== undefined) {
+    await env.DB.prepare("INSERT INTO svar (id, nokkel, epost, kjem, data, oppretta, endra) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)")
+      .bind(id, nokkelHash, null, s.kjem, JSON.stringify(s), t).run();
+  } else {
+    await env.DB.prepare("UPDATE svar SET epost = ?2, kjem = ?3, data = ?4, endra = ?5 WHERE id = ?1")
+      .bind(id, null, s.kjem, JSON.stringify(s), t).run();
   }
   return null;
 }
@@ -152,7 +144,7 @@ async function api(request, env) {
   if (sti === "/api/svar" && m === "POST") {
     if ((await tel(env, `send:${ip}`, 3600)) > 10) return feil(429, "stengt", "For mange svar frå same stad. Prøv igjen om ein time.");
     let s;
-    try { s = vask(await les(request), { krevEpost: true }); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
+    try { s = vask(await les(request)); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
     const id = tilfeldig(8), nokkel = tilfeldig(16);
     const f = await lagre(env, id, s, await sha(nokkel));
     if (f) return f;
@@ -169,7 +161,7 @@ async function api(request, env) {
     if (m === "GET") return json({ svar: ut(rad) });
     if (m === "PUT") {
       let s;
-      try { s = vask(await les(request), { krevEpost: !admin }); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
+      try { s = vask(await les(request)); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
       const f = await lagre(env, id, s);
       if (f) return f;
       return json({ svar: { id, ...s } });
@@ -186,7 +178,7 @@ async function api(request, env) {
   }
   if (sti === "/api/admin/svar" && m === "POST") {
     let s;
-    try { s = vask(await les(request), { krevEpost: false }); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
+    try { s = vask(await les(request)); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
     const id = tilfeldig(8), nokkel = tilfeldig(16);
     const f = await lagre(env, id, s, await sha(nokkel));
     if (f) return f;
