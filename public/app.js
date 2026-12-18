@@ -143,7 +143,7 @@ function visTakk(s){
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja?"Kjem":"Kjem ikkje"}</b></li>
       <li><span>${ja?"Kven":"Namn"}</span><b>${s.personar.map(p=>esc(p.namn)).join(", ")}</b></li>
-      ${ja?`<li><span>Ope hus fredag</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(s.sove)||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?bussTekst(s.buss):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
+      ${ja?`<li><span>Innom dagen før</span><b>${s.opehus?"Ja":"Nei"}</b></li><li><span>Overnatting</span><b>${esc(s.sove)||"Ikkje valt"}</b></li><li><span>Skyss</span><b>${s.buss.length?bussTekst(s.buss):"Ingen"}</b></li><li><span>Kan køyre</span><b>${koyrTekst(s.koyre)?"Ja, "+esc(koyrTekst(s.koyre))+(s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""):"Nei"}</b></li>${s.bidrag?`<li><span>Bidrag</span><b>${esc(s.bidrag)}</b></li>`:""}`:""}
     </ul>
     <p style="margin-top:24px">Vil du endre svaret eller melde deg av, send ei melding til Daniel eller Amalie på Facebook eller på telefon: Daniel <a href="tel:+4794865253">948&nbsp;65&nbsp;253</a>, Amalie <a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>.</p>
     <div class="handling">
@@ -177,7 +177,7 @@ function teiknAlt(){
   $("sjoforliste").innerHTML=sjof.length?sjof.map(s=>`<li><b>${esc(s.personar[0].namn)}</b>: kan køyre ${esc(koyrTekst(s.koyre))}${s.koyre.plassar?`, ${esc(s.koyre.plassar)} ledige plassar`:""}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt seg som sjåfør enno.</li>`;
   $("soveliste").innerHTML='<div>'+SOVE.map(v=>{const g=t.ja.filter(s=>s.sove===v);const n=g.reduce((a,s)=>a+s.personar.length,0);return`<div class="rad sove${v==="Treng hjelp"&&n?" hjelp":""}"><span style="grid-column:1/3">${v}${g.length&&v!=="Rosendal Fjordhotell"&&v!=="Turisthotellet"&&v!=="Ordnar sjølv"?`<small>${g.map(s=>esc(s.personar[0].namn)).join(", ")}</small>`:""}</span><b>${n}</b></div>`}).join("")+"</div>";
   const fre=t.ja.filter(s=>s.opehus);const fn=fre.reduce((a,s)=>a+s.personar.length,0);
-  $("fredagliste").innerHTML=fre.length?`<li><b>${fn} ${fn===1?"person":"personar"}</b> kjem på ope hus.</li>`+fre.map(s=>`<li>${s.personar.map(p=>esc(p.namn)).join(", ")}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt seg på ope hus enno.</li>`;
+  $("fredagliste").innerHTML=fre.length?`<li><b>${fn} ${fn===1?"person":"personar"}</b> kjem innom dagen før.</li>`+fre.map(s=>`<li>${s.personar.map(p=>esc(p.namn)).join(", ")}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen har meldt at dei kjem innom enno.</li>`;
   const all=t.ja.flatMap(s=>s.personar.filter(p=>p.allergi));
   $("allergiliste").innerHTML=all.length?all.map(p=>`<li><b>${esc(p.namn)}</b>: ${esc(p.allergi)}</li>`).join(""):`<li style="color:var(--mjuk)">Ingen allergiar meldt.</li>`;
   const bid=t.ja.filter(s=>s.bidrag);
@@ -219,7 +219,7 @@ $("nygjest").onclick=e=>{e.preventDefault();adminModus=true;location.hash="svar"
 async function kopier(tekst,st,ok){try{await navigator.clipboard.writeText(tekst);$(st).textContent=ok}catch{$(st).textContent="Fekk ikkje kopiert. Merk teksten og kopier han sjølv."}setTimeout(()=>$(st).textContent="",4000)}
 $("kopiercsv").onclick=()=>{
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Ope hus fredag","Kan køyre til festen","Kan køyre heim","Ledige plassar","Anna","Bidrag"]];
+  const rader=[["Namn","Følgje av","Svar","Allergi","Skyss til festen","Skyss heim","Skyss heim 02.00 (gammalt)","Overnatting","Innom dagen før","Kan køyre til festen","Kan køyre heim","Ledige plassar","Anna","Bidrag"]];
   svar.forEach(s=>s.personar.forEach((p,i)=>rader.push([p.namn,i?s.personar[0].namn:"",s.kjem==="ja"?"Kjem":"Kjem ikkje",p.allergi,...BUSSAR.map(b=>s.buss.includes(b[0])?"Ja":""),i?"":s.sove||"",s.opehus?"Ja":"",i?"":s.koyre?.dit?"Ja":"",i?"":s.koyre?.heim?"Ja":"",i?"":s.koyre?.plassar||"",i?"":s.anna,i?"":s.bidrag||""])));
   kopier(rader.map(r=>r.map(q).join(",")).join("\n"),"csvstatus","CSV er kopiert. Lim inn i eit rekneark.");
 };
