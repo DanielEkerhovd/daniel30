@@ -25,18 +25,6 @@
 </template>
 
 <main>
-<!-- Inngang med koden frå invitasjonen -->
-<section id="inngang" class="app" hidden>
-  <div data-fig></div>
-  <h1>Daniel 30</h1>
-  <form id="kodeform" novalidate>
-    <label for="kode">Koden står i invitasjonen</label>
-    <input type="text" id="kode" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <p class="feil" id="kodefeil" role="alert"></p>
-    <button class="knapp">Gå inn</button>
-  </form>
-</section>
-
 <!-- Festen -->
 <section id="festen" class="app">
   <!-- Toppen av framsida: overskrift, dato, stad og svarknappane. Endre dato og stad her. -->
@@ -298,6 +286,8 @@
         <textarea id="anna" placeholder="Til dømes om du treng hjelp med overnatting"></textarea>
       </fieldset>
 
+      <!-- Felle for spam-robotar: skjult for folk, skal stå tomt. -->
+      <div class="honning" aria-hidden="true"><label for="nettside">Nettside</label><input type="text" id="nettside" tabindex="-1" autocomplete="off"></div>
       <button class="knapp send" id="sendknapp">Send svar</button>
       <p class="feil" id="feil-send" role="alert"></p>
     </form>

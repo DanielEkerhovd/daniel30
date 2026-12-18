@@ -53,7 +53,6 @@ async function sjekk(env, ip, slag, gitt, rett, maks, normaliser = (s) => s) {
   await tel(env, k, KVARTER);
   return "feil";
 }
-const kodeform = (s) => s.trim().toLowerCase();
 
 function tekst(v, maks) {
   return typeof v === "string" ? v.trim().slice(0, maks) : "";
@@ -108,14 +107,9 @@ async function api(request, env) {
   const opphav = request.headers.get("origin");
   if (opphav && opphav !== url.origin) return feil(403, "opphav", "Ikkje tillate.");
 
-  if (sti === "/api/inn" && m === "POST") {
-    const { kode } = await les(request);
-    const r = await sjekk(env, ip, "kode", String(kode ?? ""), env.GJESTEKODE, 20, kodeform);
-    if (r === "stengt") return feil(429, "stengt", "For mange forsøk. Prøv igjen om eit kvarter.");
-    return r === "ok" ? json({ ok: true }) : feil(401, "kode", "Koden stemmer ikkje.");
-  }
+  /* Gjestene treng inga innlogging. Berre admin har passord. */
+  if (sti === "/api/inn") return json({ ok: true }); // for eldre utgåver av sida som framleis spør
 
-  /* Admin slepp gjestekoden. Alle andre må ha han med i kvart kall. */
   const adminGitt = request.headers.get("x-admin");
   let admin = false;
   if (adminGitt !== null) {
@@ -123,10 +117,6 @@ async function api(request, env) {
     if (r === "stengt") return feil(429, "stengt", "For mange forsøk. Prøv igjen om eit kvarter.");
     if (r !== "ok") return feil(401, "admin", "Passordet stemmer ikkje.");
     admin = true;
-  } else {
-    const r = await sjekk(env, ip, "kode", request.headers.get("x-kode"), env.GJESTEKODE, 20, kodeform);
-    if (r === "stengt") return feil(429, "stengt", "For mange forsøk. Prøv igjen om eit kvarter.");
-    if (r !== "ok") return feil(401, "kode", "Koden stemmer ikkje.");
   }
 
   if (sti.startsWith("/api/admin/") && !admin) return feil(401, "admin", "Krev admin.");
@@ -144,20 +134,25 @@ async function api(request, env) {
   if (sti === "/api/svar" && m === "POST") {
     if ((await tel(env, `send:${ip}`, 3600)) > 10) return feil(429, "stengt", "For mange svar frå same stad. Prøv igjen om ein time.");
     let s;
-    try { s = vask(await les(request)); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
-    const id = tilfeldig(8), nokkel = tilfeldig(16);
-    const f = await lagre(env, id, s, await sha(nokkel));
+    try {
+      const inn = await les(request);
+      /* Felle for spam-robotar: det skjulte feltet «nettside» skal vere tomt. */
+      if (tekst(inn?.nettside, 200)) return feil(400, "ugyldig", "Svaret vart ikkje sendt.");
+      s = vask(inn);
+    } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
+    const id = tilfeldig(8);
+    const f = await lagre(env, id, s, await sha(tilfeldig(16)));
     if (f) return f;
-    return json({ svar: { id, ...s }, nokkel }, 201);
+    return json({ svar: { id, ...s } }, 201);
   }
 
   const treff = sti.match(/^\/api\/svar\/([0-9a-f]{16})$/);
   if (treff) {
     const id = treff[1];
     const rad = await env.DB.prepare("SELECT id, nokkel, data, endra FROM svar WHERE id = ?1").bind(id).first();
-    /* Same svar for «finst ikkje» og «feil nøkkel», så ingen kan leite etter gyldige id-ar. */
-    const eigar = rad && (await lik(await sha(request.headers.get("x-nokkel") ?? ""), rad.nokkel));
-    if (!rad || !(eigar || admin)) return feil(404, "ukjent", "Fann ikkje svaret.");
+    /* Berre admin kan lese, endre og slette enkeltsvar. */
+    if (!admin) return feil(401, "admin", "Krev admin.");
+    if (!rad) return feil(404, "ukjent", "Fann ikkje svaret.");
     if (m === "GET") return json({ svar: ut(rad) });
     if (m === "PUT") {
       let s;
@@ -179,10 +174,10 @@ async function api(request, env) {
   if (sti === "/api/admin/svar" && m === "POST") {
     let s;
     try { s = vask(await les(request)); } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
-    const id = tilfeldig(8), nokkel = tilfeldig(16);
-    const f = await lagre(env, id, s, await sha(nokkel));
+    const id = tilfeldig(8);
+    const f = await lagre(env, id, s, await sha(tilfeldig(16)));
     if (f) return f;
-    return json({ svar: { id, ...s }, nokkel }, 201);
+    return json({ svar: { id, ...s } }, 201);
   }
 
   return feil(404, "ukjent", "Finst ikkje.");
@@ -192,7 +187,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    if (!env.GJESTEKODE || !env.ADMINPASSORD) return feil(500, "oppsett", "Serveren manglar oppsett.");
+    if (!env.ADMINPASSORD) return feil(500, "oppsett", "Serveren manglar oppsett.");
     try {
       return await api(request, env);
     } catch (e) {

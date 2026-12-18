@@ -12,23 +12,20 @@ const BID={"16.30":"b1630","00.30":"b0030","02.00":"b0200"};
 /* lagring i nettlesaren */
 const les=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const skriv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-/* Svara ligg på serveren. Nettlesaren hugsar berre koden og nøkkelen til eige svar. */
+/* Svara ligg på serveren. Gjestene treng inga innlogging, berre admin har passord. */
+try{localStorage.removeItem("d30-kode");localStorage.removeItem("d30-mitt")}catch{}
 let svar=[];                     // berre fylt for admin
 let gjester=null,gjestefeil="";  // {pers,namn} frå serveren
 let adminpass=null;try{adminpass=sessionStorage.getItem("d30-admin")}catch{}
-async function api(sti,{metode="GET",kropp,nokkel,admin}={}){
+async function api(sti,{metode="GET",kropp,admin}={}){
   const h={};
   if(kropp)h["content-type"]="application/json";
-  const kode=les("d30-kode",null);
-  if(adminpass&&(admin||!kode))h["x-admin"]=adminpass;
-  else if(kode)h["x-kode"]=kode;
-  if(nokkel)h["x-nokkel"]=nokkel;
+  if(admin&&adminpass)h["x-admin"]=adminpass;
   let r;
   try{r=await fetch(sti,{method:metode,headers:h,body:kropp?JSON.stringify(kropp):undefined})}
   catch{throw{status:0,melding:"Fekk ikkje kontakt med serveren. Sjekk nettet og prøv igjen."}}
   let d={};try{d=await r.json()}catch{}
   if(!r.ok){
-    if(r.status===401&&d.feil==="kode"&&sti!=="/api/inn"){try{localStorage.removeItem("d30-kode")}catch{}ruting()}
     throw{status:r.status,kode:d.feil,melding:d.melding||"Noko gjekk gale. Prøv igjen."};
   }
   return d;
@@ -128,7 +125,7 @@ async function sendSvar(s){
       await api(redigerer?"/api/svar/"+redigerer:"/api/admin/svar",{metode:redigerer?"PUT":"POST",kropp:s,admin:true});
       adminModus=false;location.hash="admin";
     }else{
-      const d=await api("/api/svar",{metode:"POST",kropp:s});
+      const d=await api("/api/svar",{metode:"POST",kropp:{...s,nettside:$("nettside").value}});
       hentGjester();visTakk(d.svar);
     }
   }catch(e){
@@ -226,16 +223,6 @@ $("kopiercsv").onclick=()=>{
   kopier(rader.map(r=>r.map(q).join(",")).join("\n"),"csvstatus","CSV er kopiert. Lim inn i eit rekneark.");
 };
 
-/* inngang */
-function etterInngang(){
-  hentGjester();
-}
-$("kodeform").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const kode=$("kode").value.trim();
-  try{await api("/api/inn",{metode:"POST",kropp:{kode}});skriv("d30-kode",kode);$("kodefeil").textContent="";$("kode").removeAttribute("aria-invalid");ruting();etterInngang()}
-  catch(f){$("kode").setAttribute("aria-invalid","true");$("kodefeil").textContent=f.status===401?"Koden stemmer ikkje. Sjekk invitasjonen og prøv igjen.":f.melding}
-});
 
 /* lenkjer frå framsida som fyller ut svaret */
 let forval=null;
@@ -251,13 +238,11 @@ function brukForval(){
 /* ruting */
 const VISNINGAR=["festen","svar","gjester","admin"];
 function ruting(){
-  const inne=!!les("d30-kode",null);
   let r=location.hash.slice(1);
   if(!VISNINGAR.includes(r))r="festen";
-  if(!inne&&r!=="admin")r="inngang";
   document.body.dataset.r=r;
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==r);
-  $("faner").hidden=!inne||r==="admin";
+  $("faner").hidden=r==="admin";
   document.querySelectorAll("#faner a[data-r]").forEach(a=>a.dataset.r===r?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(r==="svar"&&!adminModus&&redigerer===null&&$("takk").hidden)fyllSkjema(null);
   if(r!=="svar"&&r!=="admin")adminModus=false;
@@ -266,7 +251,7 @@ function ruting(){
   scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));
 }
 addEventListener("hashchange",()=>{if(behald)behald=false;else if(location.hash==="#svar"&&!adminModus){redigerer=null;$("takk").hidden=true}ruting()});
-teiknAlt();fyllSkjema(null);ruting();if(les("d30-kode",null))etterInngang();
+teiknAlt();fyllSkjema(null);ruting();hentGjester();
 
 /* ta vare på utkast ved ny versjon */
 const hot=self.claude?.hot;

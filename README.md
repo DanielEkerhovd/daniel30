@@ -9,7 +9,7 @@ All tilgangskontroll skjer i `src/worker.js`. Hemmelegheiter ligg aldri i koden.
     npx wrangler login
     npx wrangler d1 create daniel30 --location weur     # lim database_id inn i wrangler.jsonc
     npm run db:prod
-    npx wrangler secret put GJESTEKODE                  # koden som står i invitasjonen
+    # GJESTEKODE blir ikkje brukt lenger: gjestene treng inga innlogging.
     npx wrangler secret put ADMINPASSORD                # langt passord, berre for Daniel
     npm run deploy
 
