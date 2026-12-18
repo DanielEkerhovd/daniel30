@@ -138,8 +138,8 @@ function visTakk(s){
   const fn=s.personar[0].namn.split(" ")[0];
   const ja=s.kjem==="ja";
   $("takk").innerHTML=`
-    <h1>${ja?`Takk, ${esc(fn)}.<br>Sjåast på låven.`:`Takk for svaret, ${esc(fn)}.`}</h1>
-    ${ja?'<div data-fig></div><p style="text-align:center;color:var(--mjuk);font-size:14px">Trykk på Daniel.</p>':'<p style="margin-top:14px">Synd du ikkje kan kome. Me skal skåle for deg.</p>'}
+    <h1>${ja?`Takk, ${esc(fn)}.<br>Eg gler meg til å sjå deg på låven.`:`Takk for svaret, ${esc(fn)}.`}</h1>
+    ${ja?'<div data-fig></div><p style="text-align:center;color:var(--mjuk);font-size:14px">Trykk på Daniel.</p>':'<p style="margin-top:14px">Synd du ikkje kan kome. Eg skal skåle for deg.</p>'}
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja?"Kjem":"Kjem ikkje"}</b></li>
       <li><span>${ja?"Kven":"Namn"}</span><b>${s.personar.map(p=>esc(p.namn)).join(", ")}</b></li>
