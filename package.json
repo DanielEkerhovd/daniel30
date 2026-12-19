@@ -10,6 +10,6 @@
     "db:demo": "wrangler d1 migrations apply daniel30-demo --remote --env demo"
   },
   "devDependencies": {
-    "wrangler": "^4.172.0"
+    "wrangler": "4.172.0"
   }
 }
