@@ -135,7 +135,7 @@ async function api(request, env) {
   }
 
   if (sti === "/api/svar" && m === "POST") {
-    if ((await tel(env, `send:${ip}`, 3600)) > 10) return feil(429, "stengt", "For mange svar frå same stad. Prøv igjen om ein time.");
+    if ((await tel(env, `send:${ip}`, 3600)) > (Number(env.SVAR_PER_TIME) || 10)) return feil(429, "stengt", "For mange svar frå same stad. Prøv igjen om ein time.");
     let s;
     try {
       const inn = await les(request);
