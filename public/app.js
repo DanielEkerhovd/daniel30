@@ -387,7 +387,7 @@
     const ja = s.kjem === "ja";
     $("takkinnhald").innerHTML = `
     <h1 tabindex="-1">${ja ? `Takk, ${esc(fn)}.<br>Eg gler meg til å sjå deg på låven.` : `Takk for svaret, ${esc(fn)}.`}</h1>
-    ${ja ? '<div data-fig></div><p style="text-align:center;color:var(--mjuk);font-size:14px">Trykk på Daniel.</p>' : '<p style="margin-top:14px">Synd du ikkje kan kome. Eg skal skåle for deg.</p>'}
+    ${ja ? '<div class="figrad"><button type="button" class="trykkmeg" aria-label="Trykk meg, så dansar Daniel"><span>Trykk meg</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button><div data-fig></div></div>' : '<p style="margin-top:14px">Synd du ikkje kan kome. Eg skal skåle for deg.</p>'}
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja ? "Kjem" : "Kjem ikkje"}</b></li>
       <li><span>${ja ? "Kven" : "Namn"}</span><b>${s.personar.map((p) => esc(p.namn)).join(", ")}</b></li>
@@ -399,6 +399,9 @@
       <a class="knapp kant" href="#gjester">Sjå kven som kjem</a>
     </div>`;
     $("takkinnhald").querySelectorAll("[data-fig]").forEach(figur);
+    $("takkinnhald").querySelector(".trykkmeg")?.addEventListener("click", (e) =>
+      e.currentTarget.closest(".figrad").querySelector("[data-fig] > *")?.click(),
+    );
   }
   /* Takkesida er ei eiga rute (#takk). Svaret ligg i sessionStorage, så sida toler ny lasting. */
   const TAKK = "daniel30-takk";

@@ -2871,3 +2871,56 @@ label {
     min-height: calc(100svh - 84px);
   }
 }
+
+/* «Trykk meg»: pille med pil ned mot figuren på takkesida */
+.figrad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+.trykkmeg {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gul);
+  font-family: var(--disp);
+  font-size: 22px;
+  cursor: pointer;
+  animation: vipp 2.4s ease-in-out infinite;
+}
+.trykkmeg > span {
+  padding: var(--s2) var(--s5);
+  border-radius: 999px;
+  background: var(--gul);
+  color: var(--brun);
+}
+.trykkmeg > svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trykkmeg:focus-visible {
+  outline: 3px solid var(--gul);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.takk .figrad .fig {
+  margin-top: 0;
+}
+@keyframes vipp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trykkmeg { animation: none; }
+}
