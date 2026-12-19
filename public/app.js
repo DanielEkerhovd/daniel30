@@ -166,11 +166,13 @@
     if (i == null) return;
     personar.splice(+i, 1);
     teiknPersonar();
+    lagreUtkast();
     $("leggtil").focus();
   });
   $("leggtil").onclick = () => {
     personar.push(tomPerson());
     teiknPersonar();
+    lagreUtkast();
     $("namn-" + (personar.length - 1)).focus();
   };
 
@@ -244,6 +246,52 @@
     $("takk").hidden = true;
   }
 
+  /* Utkast: det gjesten har skrive, blir lagra i nettlesaren til svaret er sendt.
+     Det skjulte spam-feltet «nettside» blir ikkje lagra. */
+  const UTKAST = "daniel30-utkast";
+  function lagreUtkast() {
+    if (adminModus || redigerer !== null) return;
+    try {
+      localStorage.setItem(UTKAST, JSON.stringify({
+        personar,
+        kjem: kjemVal() || null,
+        buss: BUSSAR.map((b) => b[0]).filter((t) => $(BID[t]).checked),
+        sove: soveVal(),
+        sove_anna: $("soveanna").value,
+        opehus: $("opehus").checked,
+        dit: $("koyr-dit").checked,
+        heim: $("koyr-heim").checked,
+        plassar: $("plassar").value,
+        seint: $("seint").value,
+        anna: $("anna").value,
+        bidrag: $("bidrag").value,
+      }));
+    } catch {}
+  }
+  function brukUtkast() {
+    let d;
+    try { d = JSON.parse(localStorage.getItem(UTKAST)); } catch {}
+    if (!Array.isArray(d?.personar) || !d.personar.length) return;
+    personar = d.personar.map((p) => ({ namn: String(p?.namn || ""), allergi: String(p?.allergi || ""), vis: true }));
+    document.querySelectorAll("input[name=kjem]").forEach((r) => (r.checked = r.value === d.kjem));
+    BUSSAR.forEach(([t]) => ($(BID[t]).checked = !!d.buss?.includes(t)));
+    document.querySelectorAll("input[name=sove]").forEach((r) => (r.checked = r.value === d.sove));
+    $("soveanna").value = d.sove_anna || "";
+    $("opehus").checked = !!d.opehus;
+    $("koyr-dit").checked = !!d.dit;
+    $("koyr-heim").checked = !!d.heim;
+    $("plassar").value = d.plassar || "";
+    $("seint").value = d.seint || "";
+    $("anna").value = d.anna || "";
+    $("bidrag").value = d.bidrag || "";
+    teiknPersonar();
+    oppdaterSove();
+    oppdaterPlass();
+    oppdaterKjem();
+  }
+  $("skjema").addEventListener("input", lagreUtkast);
+  $("skjema").addEventListener("change", lagreUtkast);
+
   $("skjema").addEventListener("submit", (e) => {
     e.preventDefault();
     let feil = null;
@@ -316,6 +364,7 @@
           metode: "POST",
           kropp: { ...s, nettside: $("nettside").value },
         });
+        try { localStorage.removeItem(UTKAST); } catch {}
         hentGjester();
         visTakk(d.svar);
       }
@@ -631,6 +680,8 @@
     if (el.type === "checkbox" || el.type === "radio") {
       el.checked = true;
       oppdaterPlass();
+      oppdaterSove();
+      lagreUtkast();
       requestAnimationFrame(() =>
         el.closest("fieldset").scrollIntoView({ block: "start" }),
       );
@@ -658,8 +709,10 @@
           ? a.setAttribute("aria-current", "page")
           : a.removeAttribute("aria-current"),
       );
-    if (r === "svar" && !adminModus && redigerer === null && $("takk").hidden)
+    if (r === "svar" && !adminModus && redigerer === null && $("takk").hidden) {
       fyllSkjema(null);
+      brukUtkast();
+    }
     if (r !== "svar" && r !== "admin") adminModus = false;
     if (r === "admin") visAdmin();
     if (r === "svar" && brukForval()) return;
