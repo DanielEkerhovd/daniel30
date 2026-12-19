@@ -2805,3 +2805,44 @@ label {
     padding: var(--s6) var(--s7);
   }
 }
+
+/* Admin: oppsummering som tal-kort, og tabellen i eigen boks */
+.admin .talrad {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s3);
+  margin: var(--s5) 0 var(--s7);
+}
+.admin .talkort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s4);
+  border-radius: 24px;
+  background: var(--krem);
+  color: var(--morkbrun);
+}
+.admin .talkort b {
+  font-family: var(--disp);
+  font-size: clamp(36px, 8vw, 48px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.admin .talkort span {
+  font-weight: 600;
+  line-height: 1.2;
+}
+.admin .talkort small {
+  font-size: 14px;
+  color: var(--mjuk);
+}
+.admin .to > div {
+  margin-bottom: var(--s6);
+}
+.admin .to h2 {
+  margin-bottom: var(--s3);
+}
+.tabellboks {
+  overflow-x: auto;
+  max-width: 100%;
+}

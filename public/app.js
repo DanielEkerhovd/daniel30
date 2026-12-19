@@ -387,9 +387,24 @@
   function teiknAlt() {
     teiknGjester();
     const t = tal();
-    $("oppsum").innerHTML = t.svar
-      ? `<b>${t.pers}</b> ${t.pers === 1 ? "person kjem" : "personar kjem"}, <b>${t.nei}</b> har sagt nei, <b>${t.svar}</b> svar totalt.`
-      : "Ingen har svart enno.";
+    const pn = (l) => l.reduce((a, s) => a + s.personar.length, 0);
+    const allergi = t.ja.flatMap((s) => s.personar.filter((p) => p.allergi)).length;
+    const sjof = t.ja.filter((s) => s.koyre?.dit || s.koyre?.heim);
+    const plassar = sjof.reduce((a, s) => a + (parseInt(s.koyre.plassar, 10) || 0), 0);
+    const sove = t.ja.filter((s) => s.sove);
+    const hjelp = pn(t.ja.filter((s) => s.sove === "Treng hjelp"));
+    const kort = (n, tekst, liten = "") =>
+      `<div class="talkort"><b>${n}</b><span>${tekst}</span>${liten ? `<small>${liten}</small>` : ""}</div>`;
+    $("oppsum").innerHTML = [
+      kort(t.pers, t.pers === 1 ? "person kjem" : "personar kjem"),
+      kort(t.nei, "har sagt nei"),
+      kort(t.svar, "svar totalt"),
+      kort(allergi, "med allergiar"),
+      kort(sjof.length, sjof.length === 1 ? "sjåfør" : "sjåførar", plassar ? plassar + " ledige plassar" : ""),
+      kort(pn(t.ja.filter((s) => s.opehus)), "innom dagen før"),
+      kort(pn(sove), "har valt overnatting", hjelp ? hjelp + " treng hjelp" : ""),
+      kort(t.ja.filter((s) => s.bidrag).length, "bidrag"),
+    ].join("");
     $("bussliste").innerHTML =
       BUSSAR.map(([tid, kva]) => [
         tid,
@@ -405,7 +420,6 @@
         )
         .join("")
         .replace(/^/, "<div>") + "</div>";
-    const sjof = t.ja.filter((s) => s.koyre?.dit || s.koyre?.heim);
     $("sjoforliste").innerHTML = sjof.length
       ? sjof
           .map(
