@@ -425,12 +425,12 @@
     const namn = [...gjester.namn].sort((a, b) => a.localeCompare(b, "nn"));
     const t = { pers: gjester.pers };
     const liste = t.pers
-      ? `<p style="margin-top:14px">${t.pers === 1 ? "Éin har" : t.pers + " har"} sagt ja så langt.</p><ul class="store">${namn.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
+      ? `<ul class="store">${namn.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
       : `<div class="tom"><p>Ingen har svart enno.</p><a class="knapp" href="#svar">Bli den første</a></div>`;
     $("gjesteliste").innerHTML = liste;
     if ($("kjemkort"))
       $("kjemkort").innerHTML = t.pers
-        ? `<p>${t.pers === 1 ? "Éin har" : t.pers + " har"} sagt ja så langt.</p><ul class="namnliste">${namn
+        ? `<ul class="namnliste">${namn
             .slice(0, 12)
             .map((n) => `<li>${esc(n)}</li>`)
             .join(
