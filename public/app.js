@@ -243,7 +243,6 @@
     teiknPersonar();
     oppdaterKjem();
     $("svarskjema").hidden = false;
-    $("takk").hidden = true;
   }
 
   /* Utkast: det gjesten har skrive, blir lagra i nettlesaren til svaret er sendt.
@@ -376,11 +375,11 @@
     }
   }
 
-  function visTakk(s) {
+  function teiknTakk(s) {
     const fn = s.personar[0].namn.split(" ")[0];
     const ja = s.kjem === "ja";
-    $("takk").innerHTML = `
-    <h1>${ja ? `Takk, ${esc(fn)}.<br>Eg gler meg til å sjå deg på låven.` : `Takk for svaret, ${esc(fn)}.`}</h1>
+    $("takkinnhald").innerHTML = `
+    <h1 tabindex="-1">${ja ? `Takk, ${esc(fn)}.<br>Eg gler meg til å sjå deg på låven.` : `Takk for svaret, ${esc(fn)}.`}</h1>
     ${ja ? '<div data-fig></div><p style="text-align:center;color:var(--mjuk);font-size:14px">Trykk på Daniel.</p>' : '<p style="margin-top:14px">Synd du ikkje kan kome. Eg skal skåle for deg.</p>'}
     <ul class="samandrag">
       <li><span>Svar</span><b>${ja ? "Kjem" : "Kjem ikkje"}</b></li>
@@ -390,12 +389,18 @@
     <p style="margin-top:24px">Vil du endre svaret eller melde deg av, send ei melding til Daniel eller Amalie på Facebook eller på telefon: Daniel <a href="tel:+4794865253">948&nbsp;65&nbsp;253</a>, Amalie <a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>.</p>
     <div class="handling">
       <a class="knapp" href="#festen">Tilbake til festen</a>
+      <a class="knapp kant" href="#gjester">Sjå kven som kjem</a>
     </div>`;
-    $("takk").querySelectorAll("[data-fig]").forEach(figur);
-    $("svarskjema").hidden = true;
-    $("takk").hidden = false;
-    scrollTo(0, 0);
-    $("takk").querySelector("h1").focus?.();
+    $("takkinnhald").querySelectorAll("[data-fig]").forEach(figur);
+  }
+  /* Takkesida er ei eiga rute (#takk). Svaret ligg i sessionStorage, så sida toler ny lasting. */
+  const TAKK = "daniel30-takk";
+  function visTakk(s) {
+    try { sessionStorage.setItem(TAKK, JSON.stringify(s)); } catch {}
+    location.hash = "takk";
+  }
+  function lesTakk() {
+    try { return JSON.parse(sessionStorage.getItem(TAKK)); } catch { return null; }
   }
 
   let behald = false;
@@ -666,7 +671,6 @@
     forval = a.dataset.forval;
     redigerer = null;
     adminModus = false;
-    $("takk").hidden = true;
     if (location.hash === "#svar") ruting();
     else location.hash = "svar";
   });
@@ -693,10 +697,18 @@
     return true;
   }
   /* ruting */
-  const VISNINGAR = ["festen", "svar", "gjester", "admin"];
+  const VISNINGAR = ["festen", "svar", "takk", "gjester", "admin"];
   function ruting() {
     let r = location.hash.slice(1);
     if (!VISNINGAR.includes(r)) r = "festen";
+    if (r === "takk") {
+      const s = lesTakk();
+      if (!s?.personar?.length) {
+        location.replace("#svar");
+        return;
+      }
+      teiknTakk(s);
+    }
     document.body.dataset.r = r;
     document
       .querySelectorAll("main>section")
@@ -709,7 +721,7 @@
           ? a.setAttribute("aria-current", "page")
           : a.removeAttribute("aria-current"),
       );
-    if (r === "svar" && !adminModus && redigerer === null && $("takk").hidden) {
+    if (r === "svar" && !adminModus && redigerer === null) {
       fyllSkjema(null);
       brukUtkast();
     }
@@ -718,13 +730,11 @@
     if (r === "svar" && brukForval()) return;
     scrollTo(0, 0);
     requestAnimationFrame(() => scrollTo(0, 0));
+    if (r === "takk") $("takkinnhald").querySelector("h1")?.focus({ preventScroll: true });
   }
   addEventListener("hashchange", () => {
     if (behald) behald = false;
-    else if (location.hash === "#svar" && !adminModus) {
-      redigerer = null;
-      $("takk").hidden = true;
-    }
+    else if (location.hash === "#svar" && !adminModus) redigerer = null;
     ruting();
   });
   teiknAlt();

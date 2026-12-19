@@ -2846,3 +2846,28 @@ label {
   overflow-x: auto;
   max-width: 100%;
 }
+
+/* Takkesida: eiga side som tek heile skjermen */
+.takkside {
+  min-height: 100svh;
+}
+.takkside .takk h1:focus {
+  outline: none;
+}
+.takkside .handling {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+.takkside .handling .knapp {
+  width: auto;
+}
+@media (min-width: 900px) {
+  #takk .toppline {
+    display: none;
+  }
+  .takkside {
+    min-height: calc(100svh - 84px);
+  }
+}
