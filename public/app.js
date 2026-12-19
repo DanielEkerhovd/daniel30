@@ -368,7 +368,14 @@
         visTakk(d.svar);
       }
     } catch (e) {
-      $("feil-send").textContent = e.melding;
+      if (e.kode === "finst") {
+        const f = $("namn-0");
+        f.setAttribute("aria-invalid", "true");
+        $("feil-namn-0").innerHTML =
+          'Du er allereie påmeld. Vil du endre svaret, send ei melding til Daniel (<a href="tel:+4794865253">948&nbsp;65&nbsp;253</a>) eller Amalie (<a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>).';
+        f.scrollIntoView({ block: "center" });
+        f.focus({ preventScroll: true });
+      } else $("feil-send").textContent = e.melding;
     } finally {
       kn.disabled = false;
       kn.textContent = tekst;

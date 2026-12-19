@@ -78,6 +78,8 @@ function vask(inn) {
     bidrag: ja ? tekst(inn.bidrag, 500) : "",
   };
 }
+/* Namn for samanlikning: utan mellomrom i endane, eitt mellomrom mellom orda, små bokstavar. */
+const normNamn = (n) => String(n || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("nb");
 const ut = (rad) => ({ id: rad.id, ...JSON.parse(rad.data), tid: rad.endra });
 
 async function les(request) {
@@ -141,6 +143,13 @@ async function api(request, env) {
       if (tekst(inn?.nettside, 200)) return feil(400, "ugyldig", "Svaret vart ikkje sendt.");
       s = vask(inn);
     } catch (e) { if (typeof e === "string") return feil(400, "ugyldig", e); throw e; }
+    /* Stopp dobbel påmelding: hovudnamnet kan ikkje finnast frå før. Admin går utanom denne sjekken. */
+    const nytt = normNamn(s.personar[0].namn);
+    const { results } = await env.DB.prepare("SELECT data FROM svar").all();
+    const finst = results.some((r) => {
+      try { return JSON.parse(r.data).personar.some((p) => normNamn(p.namn) === nytt); } catch { return false; }
+    });
+    if (finst) return feil(409, "finst", "Du er allereie påmeld.");
     const id = tilfeldig(8);
     const f = await lagre(env, id, s, await sha(tilfeldig(16)));
     if (f) return f;
