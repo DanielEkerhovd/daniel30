@@ -3160,3 +3160,42 @@ label {
     grid-row: 3;
   }
 }
+
+/* Hero på mobil og nettbrett: figuren får eiga rad, så dato og stad aldri ligg oppå dansen */
+@media (max-width: 899px) {
+  .plakat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plakat h1 {
+    grid-row: 1;
+  }
+  .plakat [data-fig] {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: min(62%, 300px);
+    margin: var(--s4) 10% 0 0;
+  }
+  .plakat .fig {
+    margin: 0;
+  }
+  .plakat .info {
+    grid-column: 1;
+    grid-row: 3;
+    padding-top: var(--s5);
+  }
+  .plakat .handling {
+    grid-row: 4;
+  }
+}
+/* Hero på smal PC: hald dato, stad og knappen klar av regnbogen */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .plakat .boge {
+    left: -14%;
+    width: 128%;
+  }
+  .plakat .info,
+  .plakat .handling {
+    max-width: 400px;
+  }
+}
