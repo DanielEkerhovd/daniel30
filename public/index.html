@@ -1,501 +1,1358 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daniel 30</title>
-<!-- Førehandsvising når lenkja blir delt (Facebook, Messenger, Snap o.l.). Bilete: bilete/del.jpg, 1200x630. -->
-<meta name="description" content="Daniel fyller 30! Discofest i låven på Guddalstunet i Rosendal laurdag 29. mai. Meld deg på her.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Daniel 30">
-<meta property="og:locale" content="nn_NO">
-<meta property="og:url" content="https://daniel30.daniel30.workers.dev/">
-<meta property="og:title" content="Daniel fyller 30 🪩">
-<meta property="og:description" content="Discofest i låven på Guddalstunet i Rosendal laurdag 29. mai. Meld deg på her.">
-<meta property="og:image" content="https://daniel30.daniel30.workers.dev/bilete/del.jpg">
-<meta property="og:image:secure_url" content="https://daniel30.daniel30.workers.dev/bilete/del.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Daniel fyller 30. Laurdag 29. mai, Låven på Guddalstunet, Rosendal. Daniel i kvit discodress dansar framfor ein regnboge.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daniel fyller 30 🪩">
-<meta name="twitter:description" content="Discofest i låven på Guddalstunet i Rosendal laurdag 29. mai. Meld deg på her.">
-<meta name="twitter:image" content="https://daniel30.daniel30.workers.dev/bilete/del.jpg">
-<meta name="theme-color" content="#2a130b">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -50 200 200'%3E%3Cg fill='none' stroke-width='18'%3E%3Cpath stroke='%23ffd23f' d='M9 100a91 91 0 0 1 182 0'/%3E%3Cpath stroke='%23ff9ec2' d='M27 100a73 73 0 0 1 146 0'/%3E%3Cpath stroke='%23ffe9d0' d='M45 100a55 55 0 0 1 110 0'/%3E%3Cpath stroke='%235b2510' d='M63 100a37 37 0 0 1 74 0'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<!-- Utsjånad (fargar, skrift, oppsett) ligg i stil.css. Logikken (svar, gjesteliste, admin) ligg i app.js. -->
-<link rel="stylesheet" href="stil.css">
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daniel 30</title>
+    <!-- Førehandsvising når lenkja blir delt (Facebook, Messenger, Snap o.l.). Bilete: bilete/del.jpg, 1200x630. -->
+    <meta
+      name="description"
+      content="Daniel fyller 30! Discofest i låven på Guddalstunet i Rosendal laurdag 29. mai. Meld deg på her."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daniel 30" />
+    <meta property="og:locale" content="nn_NO" />
+    <meta property="og:url" content="https://daniel30.daniel30.workers.dev/" />
+    <meta property="og:title" content="Daniel fyller 30 🪩" />
+    <meta
+      property="og:description"
+      content="Discofest i låven på Guddalstunet i Rosendal laurdag 29. mai. Meld deg på her."
+    />
+    <meta
+      property="og:image"
+      content="https://daniel30.daniel30.workers.dev/bilete/del.jpg"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://daniel30.daniel30.workers.dev/bilete/del.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Daniel fyller 30. Laurdag 29. mai, Låven på Guddalstunet, Rosendal. Daniel i kvit discodress dansar framfor ein regnboge."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daniel fyller 30 🪩" />
+    <meta
+      name="twitter:description"
+      content="Discofest i låven på Guddalstunet i Rosendal laurdag 29. mai. Meld deg på her."
+    />
+    <meta
+      name="twitter:image"
+      content="https://daniel30.daniel30.workers.dev/bilete/del.jpg"
+    />
+    <meta name="theme-color" content="#2a130b" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -50 200 200'%3E%3Cg fill='none' stroke-width='18'%3E%3Cpath stroke='%23ffd23f' d='M9 100a91 91 0 0 1 182 0'/%3E%3Cpath stroke='%23ff9ec2' d='M27 100a73 73 0 0 1 146 0'/%3E%3Cpath stroke='%23ffe9d0' d='M45 100a55 55 0 0 1 110 0'/%3E%3Cpath stroke='%235b2510' d='M63 100a37 37 0 0 1 74 0'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Utsjånad (fargar, skrift, oppsett) ligg i stil.css. Logikken (svar, gjesteliste, admin) ligg i app.js. -->
+    <link rel="stylesheet" href="stil.css" />
+    <script>
+      new MutationObserver(() => {
+        for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
+          let i = 0,
+            p = c;
+          while ((p = p.previousElementSibling)) i += p.colSpan;
+          c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || "";
+        }
+      }).observe(document, { childList: true, subtree: true });
+    </script>
+  </head>
+  <body>
+    <!-- Den dansande Daniel-figuren. Bileta ligg i bilete/dans-1.webp og dans-2.webp. -->
+    <template id="figur">
+      <button class="fig" type="button" aria-label="Få Daniel til å snurre">
+        <svg class="boge" viewBox="0 0 200 100" aria-hidden="true">
+          <path class="b1" d="M8 100A92 92 0 0 1 192 100" />
+          <path class="b2" d="M24 100A76 76 0 0 1 176 100" />
+          <path class="b3" d="M40 100A60 60 0 0 1 160 100" />
+          <path class="b4" d="M56 100A44 44 0 0 1 144 100" />
+        </svg>
+        <span class="heil">
+          <span class="ekko"
+            ><span class="k dans"
+              ><span class="a"></span><span class="b"></span></span
+          ></span>
+          <span class="k dans"
+            ><span class="a"></span><span class="b"></span
+          ></span>
+        </span>
+      </button>
+    </template>
 
-<!-- Den dansande Daniel-figuren. Bileta ligg i bilete/dans-1.webp og dans-2.webp. -->
-<template id="figur">
-  <button class="fig" type="button" aria-label="Få Daniel til å snurre">
-    <svg class="boge" viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg>
-    <span class="heil">
-      <span class="ekko"><span class="k dans"><span class="a"></span><span class="b"></span></span></span>
-      <span class="k dans"><span class="a"></span><span class="b"></span></span>
-    </span>
-  </button>
-</template>
+    <main>
+      <!-- Festen -->
+      <section id="festen" class="app">
+        <!-- Toppen av framsida: overskrift, dato, stad og svarknappane. Endre dato og stad her. -->
+        <div class="plakat">
+          <h1>
+            <span>Daniel</span
+            ><span
+              >fyller
+              <span class="tretti"><span>3</span><span>0</span></span></span
+            >
+          </h1>
+          <div class="info">
+            <b>Laurdag 29.&nbsp;mai</b>
+            <b>Låven på Guddals&shy;tunet, Rosendal</b>
+          </div>
+          <div data-fig></div>
+          <div class="handling">
+            <a class="knapp" href="#svar">Meld deg på</a>
+          </div>
+        </div>
 
-<main>
-<!-- Festen -->
-<section id="festen" class="app">
-  <!-- Toppen av framsida: overskrift, dato, stad og svarknappane. Endre dato og stad her. -->
-  <div class="plakat">
-    <h1><span>Daniel</span><span>fyller <span class="tretti"><span>3</span><span>0</span></span></span></h1>
-    <div class="info">
-      <b>Laurdag 29.&nbsp;mai</b>
-      <b>Låven på Guddals&shy;tunet, Rosendal</b>
-    </div>
-    <div data-fig></div>
-    <div class="handling">
-      <a class="knapp" href="#svar">Meld deg på</a>
-    </div>
-  </div>
+        <!-- Tema og stad: kleskoden og adressa, rett under toppen. -->
+        <div class="felt rosa temastad">
+          <div class="todelt jamn">
+            <div>
+              <p class="forord">Temaet er</p>
+              <h2>Disco</h2>
+              <p class="ingress">
+                Finn fram dine fineste paljettar, dansesko og finskjorte! Det
+                blir dans &#128131;
+              </p>
+            </div>
+            <div>
+              <h2 class="adr">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Guddalstunet%20176%2C%205472%20Seimsfoss"
+                  target="_blank"
+                  rel="noopener"
+                  >Festen blir i låven på Guddalstunet</a
+                >
+              </h2>
+              <div class="handlingar">
+                <a
+                  class="handl"
+                  href="https://www.google.com/maps/search/?api=1&query=Guddalstunet%20176%2C%205472%20Seimsfoss"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  >Vis i kart</a
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Ingen gåver: Daniel sitt ønske, krem boks nedst i det rosa tema-bandet. -->
+          <div class="gaver">
+            <h2>Min ønskeliste: At du kjem!</h2>
+            <p>
+              Folk bur på ulike stader i landet, så eg vil at du heller bruker
+              pengar på reise og overnatting for å kunne bli med på festen!
+            </p>
+          </div>
+        </div>
 
-  <!-- Tema og stad: kleskoden og adressa, rett under toppen. -->
-  <div class="felt rosa temastad">
-  <div class="todelt jamn">
-  <div>
-    <p class="forord">Temaet er</p>
-    <h2>Disco</h2>
-    <p class="ingress">Finn fram dine fineste paljettar, dansesko og finskjorte! Det blir dans &#128131;</p>
-  </div>
-  <div>
-    <h2 class="adr"><a href="https://www.google.com/maps/search/?api=1&query=Guddalstunet%20176%2C%205472%20Seimsfoss" target="_blank" rel="noopener">Festen blir i låven på Guddalstunet</a></h2>
-    <div class="handlingar"><a class="handl" href="https://www.google.com/maps/search/?api=1&query=Guddalstunet%20176%2C%205472%20Seimsfoss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Vis i kart</a></div>
-  </div>
-  </div>
-  <!-- Ingen gåver: Daniel sitt ønske, krem boks nedst i det rosa tema-bandet. -->
-  <div class="gaver">
-    <h2>Min ønskeliste: At du kjem!</h2>
-    <p>Folk bur på ulike stader i landet, så eg vil at du heller bruker pengar på reise og overnatting for å kunne bli med på festen!</p>
-  </div>
-  </div>
-
-  <!-- Kvelden: festprogrammet laurdag. Endre klokkeslett og punkt her. Skyss-vala må òg stemme med BUSSAR i app.js.
+        <!-- Kvelden: festprogrammet laurdag. Endre klokkeslett og punkt her. Skyss-vala må òg stemme med BUSSAR i app.js.
        Kalenderknappane: Google-lenkja står her, Apple/Outlook-fila ligg i public/kalender/. Endrar du tid eller stad, endre begge. -->
-  <div class="felt oransje boge-pynt">
-  <div class="todelt">
-  <div>
-  <h2>Kvelden</h2>
-  <ol class="prog" style="Justify-content: center;">
-    <li class="buss"><time>16.30</time><span class="hva"><span class="tittel">Samkøyring til festen</span><small>Treng du skyss eller kan du køyre? Sei frå i svaret</small></span></li>
-    <li><time>17.00</time><span class="hva">Låven og baren opnar</span></li>
-    <li><time>18.00</time><span class="hva">Middag blir servert</span></li>
-    <li><time>19.00</time><span class="hva">Underhaldning og kviss</span></li>
-    <li><time>21.00</time><span class="hva">Festen held fram</span></li>
-    <li style="font-size:30px; width: 100%; display: flex;">&#128131; &#128131; &#128131;</li>
-    <li class="buss"><time>Frå 00.00 til 02.00</time><span class="hva" style="margin: auto 0;"><span class="tittel">Skyss heim</span><small>Me ordnar skyss heim og kjem tilbake med tider</small></span></li>
-  </ol>
-    <div class="kalender">
-      <h3>Legg i kalenderen</h3>
-      <div class="kal-rader">
-        <div class="kal-rad"><p>Festen laurdag 29. mai, 17.00 til 02.00</p><div class="kal-knappar"><a class="kal-knapp" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Daniel%2030&amp;dates=20270529T170000/20270530T020000&amp;ctz=Europe/Oslo&amp;location=Guddalstunet%20176%2C%205472%20Seimsfoss&amp;details=L%C3%A5ven%20og%20baren%20opnar%2017.00.%20Samk%C3%B8yring%20til%20festen%20rundt%2016.30.%20Skyss%20heim%20kjem%20me%20tilbake%20med%20tider%20p%C3%A5.%20Kleskoden%20er%20disco." target="_blank" rel="noopener">Google Kalender</a><a class="kal-knapp" href="/kalender/laurdag-29-mai.ics" download>Apple, Outlook og andre</a></div></div>
-      </div>
-    </div>
-  </div>
-  <!-- Kom innom dagen før: fredag 28. mai, gul boks til høgre for Kvelden (under på mobil). -->
-  <div class="side">
-  <article class="opt dagenfor">
-    <p class="merke-pille rosa">Fredag 28. mai</p>
-    <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v11h14V10"/><path d="M9 21v-6h6v6"/></svg><h3>Kom innom dagen før</h3></div>
-    <p>Kjem du til Rosendal allereie fredagen? Då er du velkomen innom hjå meg heile dagen, både heime og på galleriet. Heilt uformelt, berre kom som du er.</p>
-    <p><b>Guddalstunet 176, 5472 Seimsfoss</b></p>
-    <div class="handlingar"><a class="handl" href="#svar" data-forval="opehus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du kjem innom</a></div>
-  </article>
-  </div>
-  </div>
-  </div>
+        <div class="felt oransje boge-pynt">
+          <div class="todelt">
+            <div>
+              <h2>Kvelden</h2>
+              <ol class="prog" style="justify-content: center">
+                <li class="buss">
+                  <time>16.30</time
+                  ><span class="hva"
+                    ><span class="tittel">Samkøyring til festen</span
+                    ><small
+                      >Treng du skyss eller kan du køyre? Sei frå i
+                      svaret</small
+                    ></span
+                  >
+                </li>
+                <li>
+                  <time>17.00</time
+                  ><span class="hva">Låven og baren opnar</span>
+                </li>
+                <li>
+                  <time>18.00</time><span class="hva">Middag blir servert</span>
+                </li>
+                <li>
+                  <time>19.00</time
+                  ><span class="hva">Underhaldning og kviss</span>
+                </li>
+                <li>
+                  <time>21.00</time><span class="hva">Festen held fram</span>
+                </li>
+                <li style="font-size: 30px; width: 100%; display: flex">
+                  &#128131; &#128131; &#128131;
+                </li>
+                <li class="buss">
+                  <time>Frå 00.00 til 02.00</time
+                  ><span class="hva" style="margin: auto 0"
+                    ><span class="tittel">Skyss heim</span
+                    ><small
+                      >Me ordnar skyss heim og kjem tilbake med tider</small
+                    ></span
+                  >
+                </li>
+              </ol>
+              <div class="kalender">
+                <h3>Legg i kalenderen</h3>
+                <div class="kal-rader">
+                  <div class="kal-rad">
+                    <p>Festen laurdag 29. mai, 17.00 til 02.00</p>
+                    <div class="kal-knappar">
+                      <a
+                        class="kal-knapp"
+                        href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Daniel%2030&amp;dates=20270529T170000/20270530T020000&amp;ctz=Europe/Oslo&amp;location=Guddalstunet%20176%2C%205472%20Seimsfoss&amp;details=L%C3%A5ven%20og%20baren%20opnar%2017.00.%20Samk%C3%B8yring%20til%20festen%20rundt%2016.30.%20Skyss%20heim%20kjem%20me%20tilbake%20med%20tider%20p%C3%A5.%20Kleskoden%20er%20disco."
+                        target="_blank"
+                        rel="noopener"
+                        >Google Kalender</a
+                      ><a
+                        class="kal-knapp"
+                        href="/kalender/laurdag-29-mai.ics"
+                        download
+                        >Apple, Outlook og andre</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Kom innom dagen før: fredag 28. mai, gul boks til høgre for Kvelden (under på mobil). -->
+            <div class="side">
+              <article class="opt dagenfor">
+                <p class="merke-pille rosa">Fredag 28. mai</p>
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 11 12 4l9 7" />
+                    <path d="M5 10v11h14V10" />
+                    <path d="M9 21v-6h6v6" />
+                  </svg>
+                  <h3>Kom innom dagen før</h3>
+                </div>
+                <p>
+                  Kjem du til Rosendal allereie fredagen? Då er du velkomen
+                  innom hjå meg heile dagen, både heime og på galleriet. Heilt
+                  uformelt, berre kom som du er.
+                </p>
+                <p><b>Guddalstunet 176, 5472 Seimsfoss</b></p>
+                <div class="handlingar">
+                  <a class="handl" href="#svar" data-forval="opehus"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    >Sei frå at du kjem innom</a
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
 
-  <!-- Reise: korleis gjestene kjem seg hit frå Bergen, Stavanger og Oslo.
+        <!-- Reise: korleis gjestene kjem seg hit frå Bergen, Stavanger og Oslo.
        Kvar rute er ein <article class="etappe">. Kjeda er stopp (li.stopp) og etappar (li.leg) annankvar.
        Etappetypar: bat, bil, buss, fly. Siste stopp har class="stopp mal" (regnbogen). -->
-  <div class="felt gul reise">
-  <h2>Reise</h2>
-  <p class="ingress">Slik kjem du deg til Rosendal. Vel kvar du reiser frå. Tidene er omtrentlege, og rutetidene for mai kjem seinare, så sjekk <a href="https://entur.no" target="_blank" rel="noopener">Entur</a> før du reiser.</p>
-  <div class="reise-byar" role="group" aria-label="Kvar reiser du frå?">
-    <button type="button" data-by="bergen" aria-pressed="true">Frå Bergen</button>
-    <button type="button" data-by="stavanger" aria-pressed="false">Frå Stavanger</button>
-    <button type="button" data-by="oslo" aria-pressed="false">Frå Oslo</button>
-  </div>
-  <div class="reise-plan" data-by="bergen">
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Hurtigbåten</h3><span class="total">2 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Strandkaien</span></li>
-        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>2 t</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Bil</h3><span class="total">2,5–3 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Bergen</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>1 t 30</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Gjermundshamn</span></li>
-        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ferje</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Årsnes</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>45 min</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-  </div>
-  <div class="reise-plan" data-by="stavanger" hidden>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Bil</h3><span class="total">4 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Stavanger</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>2 t + ferje</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Stord</span></li>
-        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ferje</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Ranavik</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>50 min</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Fly og hurtigbåt</h3><span class="total">3–4 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Sola</span></li>
-        <li class="leg fly"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg><span class="vekk">Fly: </span>35 min</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Flesland</span></li>
-        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ca. 1,5 t</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Buss og snøggbåt</h3><span class="total">4–5 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Stavanger</span></li>
-        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>Kystbussen</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Leirvik på Stord</span></li>
-        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>snøggbåt</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Sunde snøggbåtkai</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>me hentar</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-  </div>
-  <div class="reise-plan" data-by="oslo" hidden>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Fly og hurtigbåt</h3><span class="total">4 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Gardermoen</span></li>
-        <li class="leg fly"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg><span class="vekk">Fly: </span>50 min</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Flesland</span></li>
-        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ca. 1,5 t</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Bil over Haukeli</h3><span class="total">7 t</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Oslo</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>5 t 45</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Odda</span></li>
-        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>1 t</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-    <article class="etappe">
-      <div class="etappe-topp"><h3>Buss</h3><span class="total">9 t +</span></div>
-      <ol class="kjede">
-        <li class="stopp"><span class="prikk"></span><span>Oslo</span></li>
-        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>Haukeliekspressen</span></li>
-        <li class="stopp"><span class="prikk"></span><span>Odda</span></li>
-        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>1 t</span></li>
-        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
-      </ol>
-    </article>
-  </div>
-  <p class="reise-meir"><b>Me hentar gjerne.</b> Kjem du med båt eller buss, hjelper me deg det siste stykket, til dømes frå Rosendal kai eller Sunde snøggbåtkai til Fjordhotellet eller låven. Sei frå i svaret eller send oss ei melding.</p>
-  <p class="reise-meir"><b>Parkering:</b> Det er stor parkering nedanfor låven. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Guddalstunet%20176%2C%205472%20Seimsfoss" target="_blank" rel="noopener">Finn vegen i Google Maps</a>, og sjå rutetidene for <a href="https://www.rodne.no" target="_blank" rel="noopener">hurtigbåten hjå Rødne</a>.</p>
-  </div>
-
-  <!-- Overnatting: hotell og lenkjer. Svaralternativa ligg i svarskjemaet lenger ned og i SOVE i app.js. -->
-  <div class="felt krem">
-  <h2>Overnatting</h2>
-  <p class="ingress">Du ordnar sjølv med overnatting. Nedanfor er alternativa som er mest praktiske (som me kom på).</p>
-  <div class="todelt jamn">
-  <div>
-    <article class="opt tilrad">
-      <p class="merke-pille">Me anbefalar</p>
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16"/><path d="M2 21h20"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1"/><path d="M10 21v-4h4v4"/></svg><h3>Rosendal Fjordhotell</h3></div>
-      <p>Hotellet ligg 5 min frå Guddalstunet</p>
-      <div class="handlingar"><a class="handl" href="https://hardangerfjord.com/kvinnherad/overnatting/rosendal-fjordhotel-4228823" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v6H4V6h6"/></svg>Les meir og book</a><a class="handl" href="https://www.google.com/maps/search/?api=1&query=Rosendal%20Fjordhotel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Vis i kart</a></div>
-    </article>
-  <div class="lyd">
-    <p><b>Har du ikkje moglegheit til å finne overnatting sjølv?</b> Gje Amalie eller Daniel beskjed, så kan me sjå om me finn på noko lurt!</p>
-    <div class="handlingar"><a class="handl" href="#svar" data-forval="sove-hjelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Gje oss ein lyd</a></div>
-  </div>
-  </div>
-  <div class="val-liste">
-    <article class="opt">
-      <p class="merke-pille rosa">Hotell</p>
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16"/><path d="M2 21h20"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1"/><path d="M10 21v-4h4v4"/></svg><h3>Rosendal Turisthotell</h3></div>
-      <p>Eit alternativ til Fjordhotellet. Eit veldig fint hotell i Rosendal sentrum. Moglegheit for å gå til Guddalstunet (på eige ansvar, ca 60 min)</p>
-      <div class="handlingar"><a class="handl" href="https://hardangerfjord.com/kvinnherad/overnatting/rosendal-turisthotell-4348923" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v6H4V6h6"/></svg>Les meir og book</a><a class="handl" href="https://www.google.com/maps/search/?api=1&query=Rosendal%20Turisthotell" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Vis i kart</a></div>
-    </article>
-    <article class="opt">
-      <p class="merke-pille rosa">B&B</p>
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v11h14V10"/><path d="M9 21v-6h6v6"/></svg><h3>Overnatting på tunet</h3></div>
-      <p>Det er 2 rom tilgjengelege å leige på Guddalstunet. Dei blir leigde ut gjennom tunet.</p>
-      <div class="handl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>Spør Amalie eller meg om dei er ledige</div>
-    </article>
-    <article class="opt">
-      <p class="merke-pille rosa">Hageplass</p>
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 21l-4-7M12 21l4-7"/></svg><h3>Telt i hagen</h3></div>
-      <p>Om været er godt, kan du slå opp telt i hagen vår rett nedanfor Guddalstunet.</p>
-      <div class="handlingar"><a class="handl" href="#svar" data-forval="sove-telt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du vil telte</a></div>
-    </article>
-  </div>
-  </div>
-  </div>
-
-  <!-- Skyss: me ønskjer at gjestene køyrer sjølve og tek med seg andre. -->
-  <div class="felt gul">
-  <div class="todelt">
-  <div>
-  <h2>Skyss</h2>
-  <p class="ingress">Me ønskjer at alle som kan, køyrer sjølve og tek med seg andre, frå og til Fjordhotellet og andre stader i Rosendal. Kan du køyre til festen, heim om kvelden eller natta, eller begge delar? Gje oss ein lyd i påmeldinga slik at me kan organisere &#128663;</p>
-  <p><b>Parkering:</b> Det er stor parkering nedanfor låven.</p>
-  </div>
-  <div class="val-liste">
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="16" r="1.5"/><circle cx="17" cy="16" r="1.5"/></svg><h3>Kan du køyre?</h3></div>
-      <p>Har du bil? Køyr gjerne sjølv og ta med deg nokon. Sei frå om du kan køyre til festen, heim om kvelden eller natta, eller begge delar, og kor mange ledige plassar du har.</p>
-      <div class="handlingar"><a class="handl" href="#svar" data-forval="koyr-dit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Meld deg som sjåfør</a></div>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><h3>Treng du skyss?</h3></div>
-      <p>Me prøver å samle folk i bilar til festen rundt 16.30. Skyss heim ordnar me òg, og kjem tilbake med tider. Kryss av i svaret, så finn me plass til deg hjå nokon som køyrer.</p>
-      <div class="handlingar"><a class="handl" href="#svar" data-forval="b1630"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du treng skyss</a></div>
-    </article>
-  </div>
-  </div>
-  </div>
-
-  <!-- Mat og drikke: mat, allergiar og baren. -->
-  <div class="felt rosa">
-  <h2>Mat og drikke</h2>
-  <p class="ingress">Det blir servert mat på festen. Det blir òg bar i lokalet.</p>
-  <div class="val-liste tre">
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M5 3v6M9 3v6"/><path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4"/></svg><h3>Mat</h3></div>
-      <p>Sei frå om allergiar og kosthald i svaret, så tilpassar me maten.</p>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/></svg><h3>Allergiar og kosthald</h3></div>
-      <p>Har du allergiar, intoleransar eller et du til dømes vegetar? Daniel er òg ein som treng tilpasning, så maten blir nok allergivennleg. Men gje beskjed uansett!</p>
-      <div class="handlingar"><a class="handl" href="#svar" data-forval="allergi-0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Legg inn allergiar</a></div>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l-1 7a5 5 0 0 1-10 0L6 3z"/><path d="M12 15v6M8 21h8"/><path d="M6.5 7h11"/></svg><h3>Baren</h3></div>
-      <p>Det blir servert drikke i baren heile kvelden. Det er sjenkeløyve på heile tunet, så du kan <span style="font-weight: bold;">ikkje ta med eigen alkohol.</span></p>
-      <p>Baren skal ha alkoholfrie alternativ.</p>
-    </article>
-  </div>
-  </div>
-
-  <!-- Underhaldning: det me har sett opp. Legg til eit nytt kort (article) om det kjem meir. -->
-  <div class="felt oransje">
-  <h2>Underhaldning</h2>
-  <p class="ingress">Det blir mykje rom for moro utover kvelden.</p>
-  <div class="val-liste tre fire">
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3M8 21h8"/></svg><h3>Karaoke</h3></div>
-      <p>Me kjem til å rigge opp med karaoke på låven.</p>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><h3>Ope DJ-bord</h3></div>
-      <p>DJ-bordet er ope heile kvelden. Prøv deg som DJ ei stund, uavhengig av erfaringsnivå. Alle er oppfordra til å køyre ein gig.</p>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17.5v.01"/></svg><h3>Kviss</h3></div>
-      <p>Det blir kviss i løpet av kvelden. Om Daniel bestemmer blir det sikkert noko gaming-tema, men det skal me klare å unngå <br> - Helsing Amalie</p>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"/></svg><h3>Bidra sjølv</h3></div>
-      <p>Har du underhaldning du vil bidra med i løpet av kvelden? Gjerne kom med forslag!</p>
-      <div class="handlingar"><a class="handl" href="#svar" data-forval="bidrag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du vil bidra</a></div>
-    </article>
-  </div>
-  </div>
-
-  <!-- Avslutning: kontaktpersonar. Telefonnummeret står både i teksten og i href="tel:...". -->
-  <div class="felt krem slutt">
-  <h2>Spørsmål?</h2>
-  <p class="ingress">Ring eller send melding til Daniel på <a href="tel:+4794865253">948&nbsp;65&nbsp;253</a> eller Amalie på <a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>.</p>
-  <!-- Lenkja til admin blir berre vist når admin alt er logga inn i denne nettlesaren. Elles: gå til /#admin. -->
-  <p class="fot" id="adminlenkje" hidden><a href="#admin">Til admin-sida</a></p>
-  </div>
-</section>
-
-<!-- Svar -->
-<section id="svar" class="app" hidden>
-  <div class="toppline"><a href="#festen" class="logolenkje"><span class="logo" role="img" aria-label="Daniel 30"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg></span></a><a href="#festen">Til festen</a></div>
-  <div id="svarskjema">
-    <div class="svarintro">
-      <h1 style="font-size:clamp(38px,10.5vw,72px);margin-top:26px" id="svartittel">Svar på invitasjonen</h1>
-      <p style="margin-top:12px" id="svaringress">Fint om du svarar innan 1. mai, så veit me kor mykje mat me skal lage.</p>
-      <div data-fig class="berre-pc"></div>
-    </div>
-    <!-- Svarskjemaet. Klokkesletta for samkøyring må stemme med programmet over og BUSSAR i app.js. Takkesida og feilmeldingane står i app.js. -->
-    <form id="skjema" class="felt krem" novalidate>
-      <fieldset>
-        <legend>Kjem du?</legend>
-        <div class="val" role="radiogroup">
-          <input type="radio" name="kjem" id="kjem-ja" value="ja"><label for="kjem-ja">Ja, eg kjem</label>
-          <input type="radio" name="kjem" id="kjem-nei" value="nei"><label for="kjem-nei">Nei, dessverre</label>
+        <div class="felt gul reise">
+          <h2>Reise</h2>
+          <p class="ingress">
+            Slik kjem du deg til Rosendal. Vel kvar du reiser frå. Tidene er
+            omtrentlege, og rutetidene for mai kjem seinare, så sjekk
+            <a href="https://entur.no" target="_blank" rel="noopener">Entur</a>
+            før du reiser.
+          </p>
+          <div class="reise-byar" role="group" aria-label="Kvar reiser du frå?">
+            <button type="button" data-by="bergen" aria-pressed="true">
+              Frå Bergen
+            </button>
+            <button type="button" data-by="stavanger" aria-pressed="false">
+              Frå Stavanger
+            </button>
+            <button type="button" data-by="oslo" aria-pressed="false">
+              Frå Oslo
+            </button>
+          </div>
+          <div class="reise-plan" data-by="bergen">
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Hurtigbåten</h3>
+                <span class="total">2 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Strandkaien</span>
+                </li>
+                <li class="leg bat">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15l2 5h14l2-5H3z" />
+                      <path d="M6 15V9h12v6" />
+                      <path d="M12 9V4" /></svg
+                    ><span class="vekk">Båt: </span>2 t</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Bil</h3>
+                <span class="total">2,5–3 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Bergen</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>1 t 30</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Gjermundshamn</span>
+                </li>
+                <li class="leg bat">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15l2 5h14l2-5H3z" />
+                      <path d="M6 15V9h12v6" />
+                      <path d="M12 9V4" /></svg
+                    ><span class="vekk">Båt: </span>ferje</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Årsnes</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>45 min</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+          </div>
+          <div class="reise-plan" data-by="stavanger" hidden>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Bil</h3>
+                <span class="total">4 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Stavanger</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>2 t + ferje</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Stord</span>
+                </li>
+                <li class="leg bat">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15l2 5h14l2-5H3z" />
+                      <path d="M6 15V9h12v6" />
+                      <path d="M12 9V4" /></svg
+                    ><span class="vekk">Båt: </span>ferje</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Ranavik</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>50 min</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Fly og hurtigbåt</h3>
+                <span class="total">3–4 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Sola</span>
+                </li>
+                <li class="leg fly">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 16l20-6-20-6 4 6z" /></svg
+                    ><span class="vekk">Fly: </span>35 min</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Flesland</span>
+                </li>
+                <li class="leg bat">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15l2 5h14l2-5H3z" />
+                      <path d="M6 15V9h12v6" />
+                      <path d="M12 9V4" /></svg
+                    ><span class="vekk">Båt: </span>ca. 1,5 t</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Buss og snøggbåt</h3>
+                <span class="total">4–5 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Stavanger</span>
+                </li>
+                <li class="leg buss">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="4" y="3" width="16" height="15" rx="3" />
+                      <path d="M4 11h16" />
+                      <path d="M7 18v3M17 18v3" /></svg
+                    ><span class="vekk">Buss: </span>Kystbussen</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Leirvik på Stord</span>
+                </li>
+                <li class="leg bat">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15l2 5h14l2-5H3z" />
+                      <path d="M6 15V9h12v6" />
+                      <path d="M12 9V4" /></svg
+                    ><span class="vekk">Båt: </span>snøggbåt</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Sunde snøggbåtkai</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>me hentar</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+          </div>
+          <div class="reise-plan" data-by="oslo" hidden>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Fly og hurtigbåt</h3>
+                <span class="total">4 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Gardermoen</span>
+                </li>
+                <li class="leg fly">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 16l20-6-20-6 4 6z" /></svg
+                    ><span class="vekk">Fly: </span>50 min</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Flesland</span>
+                </li>
+                <li class="leg bat">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 15l2 5h14l2-5H3z" />
+                      <path d="M6 15V9h12v6" />
+                      <path d="M12 9V4" /></svg
+                    ><span class="vekk">Båt: </span>ca. 1,5 t</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Bil over Haukeli</h3>
+                <span class="total">7 t</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Oslo</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>5 t 45</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Odda</span>
+                </li>
+                <li class="leg bil">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 16v-4l2-5h14l2 5v4" />
+                      <path d="M3 16h18v3H3z" /></svg
+                    ><span class="vekk">Bil: </span>1 t</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+            <article class="etappe">
+              <div class="etappe-topp">
+                <h3>Buss</h3>
+                <span class="total">9 t +</span>
+              </div>
+              <ol class="kjede">
+                <li class="stopp">
+                  <span class="prikk"></span><span>Oslo</span>
+                </li>
+                <li class="leg buss">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="4" y="3" width="16" height="15" rx="3" />
+                      <path d="M4 11h16" />
+                      <path d="M7 18v3M17 18v3" /></svg
+                    ><span class="vekk">Buss: </span>Haukeliekspressen</span
+                  >
+                </li>
+                <li class="stopp">
+                  <span class="prikk"></span><span>Odda</span>
+                </li>
+                <li class="leg buss">
+                  <span class="chip"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="4" y="3" width="16" height="15" rx="3" />
+                      <path d="M4 11h16" />
+                      <path d="M7 18v3M17 18v3" /></svg
+                    ><span class="vekk">Buss: </span>1 t</span
+                  >
+                </li>
+                <li class="stopp mal">
+                  <span class="prikk"></span><span>Rosendal</span>
+                </li>
+              </ol>
+            </article>
+          </div>
+          <p class="reise-meir">
+            <b>Me hentar gjerne.</b> Kjem du med båt eller buss, hjelper me deg
+            det siste stykket, til dømes frå Rosendal kai eller Sunde
+            snøggbåtkai til Fjordhotellet eller låven. Sei frå i svaret eller
+            send oss ei melding.
+          </p>
+          <p class="reise-meir">
+            <b>Parkering:</b> Det er stor parkering nedanfor låven.
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Guddalstunet%20176%2C%205472%20Seimsfoss"
+              target="_blank"
+              rel="noopener"
+              >Finn vegen i Google Maps</a
+            >, og sjå rutetidene for
+            <a href="https://www.rodne.no" target="_blank" rel="noopener"
+              >hurtigbåten hjå Rødne</a
+            >.
+          </p>
         </div>
-        <p class="feil" id="feil-kjem"></p>
-        <p class="nei-melding" id="nei-melding" hidden>Så synd. Skriv namnet ditt, så veit eg at du har svart.</p>
-      </fieldset>
 
-      <fieldset>
-        <legend id="kvenlegend">Kven kjem</legend>
-        <div id="personar"></div>
-        <button class="leggtil" type="button" id="leggtil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>Legg til følgje</button>
-        <p class="hjelp" style="font-size:20px">Har du nokon du vil ha med deg? Gjerne ta dei med! (Me har plass til 100)</p>
-      </fieldset>
-
-      <fieldset id="fredagfelt" class="berreja">
-        <legend>Kom innom dagen før</legend>
-        <p style="color:var(--mjuk);font-size:15px">Fredag 28. mai, dagen før festen, er du velkomen innom hjå meg heile dagen, både heime og på galleriet. Heilt uformelt, berre kom som du er. Adressa er Guddalstunet 176, 5472 Seimsfoss.</p>
-        <label class="kryss"><input type="checkbox" id="opehus">Eg kjem innom fredag 28. mai</label>
-      </fieldset>
-
-      <fieldset id="sovefelt" class="berreja">
-        <legend>Overnatting</legend>
-        <p style="color:var(--mjuk);font-size:15px">Kvar har de tenkt å sove? Det hjelper oss å planlegge samkøyringa.</p>
-        <div class="radar">
-          <label class="kryss"><input type="radio" name="sove" id="sove-fjord" value="Rosendal Fjordhotell">Rosendal Fjordhotell</label>
-          <label class="kryss"><input type="radio" name="sove" id="sove-turist" value="Turisthotellet">Turisthotellet</label>
-          <label class="kryss"><input type="radio" name="sove" id="sove-tun" value="Ønskjer plass på tunet">Eg ønskjer plass på tunet</label>
-          <label class="kryss"><input type="radio" name="sove" id="sove-telt" value="Telt i hagen">Telt i hagen</label>
-          <label class="kryss"><input type="radio" name="sove" id="sove-sjolv" value="Ordnar sjølv">Eg ordnar meg sjølv</label>
-          <label class="kryss"><input type="radio" name="sove" id="sove-hjelp" value="Treng hjelp">Ingen av desse passar, eg treng hjelp</label>
-          <label class="kryss"><input type="radio" name="sove" id="sove-anna" value="Anna">Anna</label>
+        <!-- Overnatting: hotell og lenkjer. Svaralternativa ligg i svarskjemaet lenger ned og i SOVE i app.js. -->
+        <div class="felt krem">
+          <h2>Overnatting</h2>
+          <p class="ingress">
+            Du ordnar sjølv med overnatting. Nedanfor er alternativa som er mest
+            praktiske (som me kom på).
+          </p>
+          <div class="todelt jamn">
+            <div>
+              <article class="opt tilrad">
+                <p class="merke-pille">Me anbefalar</p>
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 21V5l8-3 8 3v16" />
+                    <path d="M2 21h20" />
+                    <path d="M9 9h1M14 9h1M9 13h1M14 13h1" />
+                    <path d="M10 21v-4h4v4" />
+                  </svg>
+                  <h3>Rosendal Fjordhotell</h3>
+                </div>
+                <p>Hotellet ligg 5 min frå Guddalstunet</p>
+                <div class="handlingar">
+                  <a
+                    class="handl"
+                    href="https://hardangerfjord.com/kvinnherad/overnatting/rosendal-fjordhotel-4228823"
+                    target="_blank"
+                    rel="noopener"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14 4h6v6" />
+                      <path d="M20 4 11 13" />
+                      <path d="M18 14v6H4V6h6" /></svg
+                    >Les meir og book</a
+                  ><a
+                    class="handl"
+                    href="https://www.google.com/maps/search/?api=1&query=Rosendal%20Fjordhotel"
+                    target="_blank"
+                    rel="noopener"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.2" /></svg
+                    >Vis i kart</a
+                  >
+                </div>
+              </article>
+              <div class="lyd">
+                <p>
+                  <b>Har du ikkje moglegheit til å finne overnatting sjølv?</b>
+                  Gje Amalie eller Daniel beskjed, så kan me sjå om me finn på
+                  noko lurt!
+                </p>
+                <div class="handlingar">
+                  <a class="handl" href="#svar" data-forval="sove-hjelp"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    >Gje oss ein lyd</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="val-liste">
+              <article class="opt">
+                <p class="merke-pille rosa">Hotell</p>
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 21V5l8-3 8 3v16" />
+                    <path d="M2 21h20" />
+                    <path d="M9 9h1M14 9h1M9 13h1M14 13h1" />
+                    <path d="M10 21v-4h4v4" />
+                  </svg>
+                  <h3>Rosendal Turisthotell</h3>
+                </div>
+                <p>
+                  Eit alternativ til Fjordhotellet. Eit veldig fint hotell i
+                  Rosendal sentrum. Moglegheit for å gå til Guddalstunet (på
+                  eige ansvar, ca 60 min)
+                </p>
+                <div class="handlingar">
+                  <a
+                    class="handl"
+                    href="https://hardangerfjord.com/kvinnherad/overnatting/rosendal-turisthotell-4348923"
+                    target="_blank"
+                    rel="noopener"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14 4h6v6" />
+                      <path d="M20 4 11 13" />
+                      <path d="M18 14v6H4V6h6" /></svg
+                    >Les meir og book</a
+                  ><a
+                    class="handl"
+                    href="https://www.google.com/maps/search/?api=1&query=Rosendal%20Turisthotell"
+                    target="_blank"
+                    rel="noopener"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.2" /></svg
+                    >Vis i kart</a
+                  >
+                </div>
+              </article>
+              <article class="opt">
+                <p class="merke-pille rosa">B&B</p>
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 11 12 4l9 7" />
+                    <path d="M5 10v11h14V10" />
+                    <path d="M9 21v-6h6v6" />
+                  </svg>
+                  <h3>Overnatting på tunet</h3>
+                </div>
+                <p>
+                  Det er 2 rom tilgjengelege å leige på Guddalstunet. Dei blir
+                  leigde ut gjennom tunet.
+                </p>
+                <div class="handl">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M7 3h3l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4 5.2 2 2 0 0 1 6 3z"
+                    /></svg
+                  >Spør Amalie eller meg om dei er ledige
+                </div>
+              </article>
+              <article class="opt">
+                <p class="merke-pille rosa">Hageplass</p>
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 2 21h20L12 3z" />
+                    <path d="M12 21l-4-7M12 21l4-7" />
+                  </svg>
+                  <h3>Telt i hagen</h3>
+                </div>
+                <p>
+                  Om været er godt, kan du slå opp telt i hagen vår rett
+                  nedanfor Guddalstunet.
+                </p>
+                <div class="handlingar">
+                  <a class="handl" href="#svar" data-forval="sove-telt"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    >Sei frå at du vil telte</a
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
-        <div id="soveannafelt" hidden>
-          <label for="soveanna">Kva har du tenkt?</label>
-          <input type="text" id="soveanna" maxlength="120" placeholder="Til dømes hjå familie i Rosendal">
+
+        <!-- Skyss: me ønskjer at gjestene køyrer sjølve og tek med seg andre. -->
+        <div class="felt gul">
+          <div class="todelt">
+            <div>
+              <h2>Skyss</h2>
+              <p class="ingress">
+                Me ønskjer at alle som kan, køyrer sjølve og tek med seg andre,
+                frå og til Fjordhotellet og andre stader i Rosendal. Kan du
+                køyre til festen, heim om kvelden eller natta, eller begge
+                delar? Gje oss ein lyd i påmeldinga slik at me kan organisere
+                &#128663;
+              </p>
+              <p><b>Parkering:</b> Det er stor parkering nedanfor låven.</p>
+            </div>
+            <div class="val-liste">
+              <article class="opt">
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 16v-4l2-5h14l2 5v4" />
+                    <path d="M3 16h18v3H3z" />
+                    <circle cx="7" cy="16" r="1.5" />
+                    <circle cx="17" cy="16" r="1.5" />
+                  </svg>
+                  <h3>Kan du køyre?</h3>
+                </div>
+                <p>
+                  Har du bil? Køyr gjerne sjølv og ta med deg nokon. Sei frå om
+                  du kan køyre til festen, heim om kvelden eller natta, eller
+                  begge delar, og kor mange ledige plassar du har.
+                </p>
+                <div class="handlingar">
+                  <a class="handl" href="#svar" data-forval="koyr-dit"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    >Meld deg som sjåfør</a
+                  >
+                </div>
+              </article>
+              <article class="opt">
+                <div class="opt-topp">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="7" r="3.2" />
+                    <path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+                  </svg>
+                  <h3>Treng du skyss?</h3>
+                </div>
+                <p>
+                  Me prøver å samle folk i bilar til festen rundt 16.30. Skyss
+                  heim ordnar me òg, og kjem tilbake med tider. Kryss av i
+                  svaret, så finn me plass til deg hjå nokon som køyrer.
+                </p>
+                <div class="handlingar">
+                  <a class="handl" href="#svar" data-forval="b1630"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                    >Sei frå at du treng skyss</a
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
-      </fieldset>
 
-      <fieldset id="bussfelt" class="berreja">
-        <legend>Skyss</legend>
-        <p style="color:var(--mjuk);font-size:15px">Me ønskjer at gjester som kan, køyrer sjølve og tek med seg andre.</p>
-        <h3 style="margin-top:20px;font-size:24px">Kan du køyre?</h3>
-        <label class="kryss"><input type="checkbox" id="koyr-dit">Eg kan køyre til festen</label>
-        <label class="kryss"><input type="checkbox" id="koyr-heim">Eg kan køyre heim om kvelden eller natta</label>
-        <div id="seintfelt" hidden>
-          <label for="seint">Kor seint kan du køyre?</label>
-          <input type="text" id="seint" maxlength="40" placeholder="t.d. rundt midnatt">
+        <!-- Mat og drikke: mat, allergiar og baren. -->
+        <div class="felt rosa">
+          <h2>Mat og drikke</h2>
+          <p class="ingress">
+            Det blir servert mat på festen. Det blir òg bar i lokalet.
+          </p>
+          <div class="val-liste tre">
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 3v8a2 2 0 0 0 2 2v8" />
+                  <path d="M5 3v6M9 3v6" />
+                  <path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4" />
+                </svg>
+                <h3>Mat</h3>
+              </div>
+              <p>
+                Sei frå om allergiar og kosthald i svaret, så tilpassar me
+                maten.
+              </p>
+            </article>
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15" />
+                  <path d="M5 19 13 11" />
+                </svg>
+                <h3>Allergiar og kosthald</h3>
+              </div>
+              <p>
+                Har du allergiar, intoleransar eller et du til dømes vegetar?
+                Daniel er òg ein som treng tilpasning, så maten blir nok
+                allergivennleg. Men gje beskjed uansett!
+              </p>
+              <div class="handlingar">
+                <a class="handl" href="#svar" data-forval="allergi-0"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  >Legg inn allergiar</a
+                >
+              </div>
+            </article>
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 3h12l-1 7a5 5 0 0 1-10 0L6 3z" />
+                  <path d="M12 15v6M8 21h8" />
+                  <path d="M6.5 7h11" />
+                </svg>
+                <h3>Baren</h3>
+              </div>
+              <p>
+                Det blir servert drikke i baren heile kvelden. Det er
+                sjenkeløyve på heile tunet, så du kan
+                <span style="font-weight: bold"
+                  >ikkje ta med eigen alkohol.</span
+                >
+              </p>
+              <p>Baren skal ha alkoholfrie alternativ.</p>
+            </article>
+          </div>
         </div>
-        <div id="plassfelt" hidden>
-          <label for="plassar">Kor mange ledige plassar har du i bilen?</label>
-          <input type="text" id="plassar" inputmode="numeric" pattern="[0-9]*" style="max-width:140px">
+
+        <!-- Underhaldning: det me har sett opp. Legg til eit nytt kort (article) om det kjem meir. -->
+        <div class="felt oransje">
+          <h2>Underhaldning</h2>
+          <p class="ingress">Det blir mykje rom for moro utover kvelden.</p>
+          <div class="val-liste tre fire">
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0" />
+                  <path d="M12 18v3M8 21h8" />
+                </svg>
+                <h3>Karaoke</h3>
+              </div>
+              <p>Me kjem til å rigge opp med karaoke på låven.</p>
+            </article>
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+                  <rect x="3" y="14" width="4" height="7" rx="1.5" />
+                  <rect x="17" y="14" width="4" height="7" rx="1.5" />
+                </svg>
+                <h3>Ope DJ-bord</h3>
+              </div>
+              <p>
+                DJ-bordet er ope heile kvelden. Prøv deg som DJ ei stund,
+                uavhengig av erfaringsnivå. Alle er oppfordra til å køyre ein
+                gig.
+              </p>
+            </article>
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"
+                  />
+                  <path d="M12 17.5v.01" />
+                </svg>
+                <h3>Kviss</h3>
+              </div>
+              <p>
+                Det blir kviss i løpet av kvelden. Om Daniel bestemmer blir det
+                sikkert noko gaming-tema, men det skal me klare å unngå <br />
+                - Helsing Amalie
+              </p>
+            </article>
+            <article class="opt">
+              <div class="opt-topp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z"
+                  />
+                </svg>
+                <h3>Bidra sjølv</h3>
+              </div>
+              <p>
+                Har du underhaldning du vil bidra med i løpet av kvelden? Gjerne
+                kom med forslag!
+              </p>
+              <div class="handlingar">
+                <a class="handl" href="#svar" data-forval="bidrag"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" /></svg
+                  >Sei frå at du vil bidra</a
+                >
+              </div>
+            </article>
+          </div>
         </div>
-        <h3 style="margin-top:26px;font-size:24px">Treng du skyss?</h3>
-        <p style="color:var(--mjuk);font-size:15px">Kryss av for det du treng. Skyss heim ordnar me òg, og kjem tilbake med tider.</p>
-        <ul class="bussar">
-          <li><label><input type="checkbox" id="b1630" value="16.30"><time>16.30</time><span>Eg treng skyss til festen</span></label></li>
-          <li><label><input type="checkbox" id="b0030" value="00.30"><time>Heim</time><span>Eg treng skyss heim</span></label></li>
-          <!-- Gammalt val, skjult. Står att så eldre svar med 02.00 ikkje mistar det. -->
-          <li hidden><label><input type="checkbox" id="b0200" value="02.00"><time>02.00</time><span>Skyss heim seint</span></label></li>
-        </ul>
-      </fieldset>
 
-      <!-- Bidrag: underhaldning frå gjestane. Berre synleg når dei svarar ja. -->
-      <fieldset id="bidragfelt" class="berreja">
-        <legend>Vil du bidra med noko?</legend>
-        <p style="color:var(--mjuk);font-size:15px">Til dømes ein tale, ein song, ein kviss, ein sketsj, lysbilete eller ein tur bak DJ-bordet. Skriv kva du har lyst til, så finn me ein plass til det i kvelden.</p>
-        <label for="bidrag">Kva vil du bidra med?</label>
-        <textarea id="bidrag"></textarea>
-      </fieldset>
+        <!-- Avslutning: kontaktpersonar. Telefonnummeret står både i teksten og i href="tel:...". -->
+        <div class="felt krem slutt">
+          <h2>Spørsmål?</h2>
+          <p class="ingress">
+            Ring eller send melding til Daniel på
+            <a href="tel:+4794865253">948&nbsp;65&nbsp;253</a> eller Amalie på
+            <a href="tel:+4740637364">406&nbsp;37&nbsp;364</a>.
+          </p>
+          <!-- Lenkja til admin blir berre vist når admin alt er logga inn i denne nettlesaren. Elles: gå til /#admin. -->
+          <p class="fot" id="adminlenkje" hidden>
+            <a href="#admin">Til admin-sida</a>
+          </p>
+        </div>
+      </section>
 
-      <fieldset>
-        <legend>Til slutt</legend>
-        <label for="anna">Noko anna me bør vite?</label>
-        <textarea id="anna" placeholder="Til dømes om du treng hjelp med overnatting"></textarea>
-      </fieldset>
+      <!-- Svar -->
+      <section id="svar" class="app" hidden>
+        <div class="toppline">
+          <a href="#festen" class="logolenkje"
+            ><span class="logo" role="img" aria-label="Daniel 30"
+              ><svg viewBox="0 0 200 100" aria-hidden="true">
+                <path class="b1" d="M8 100A92 92 0 0 1 192 100" />
+                <path class="b2" d="M24 100A76 76 0 0 1 176 100" />
+                <path class="b3" d="M40 100A60 60 0 0 1 160 100" />
+                <path
+                  class="b4"
+                  d="M56 100A44 44 0 0 1 144 100"
+                /></svg></span></a
+          ><a href="#festen">Til festen</a>
+        </div>
+        <div id="svarskjema">
+          <div class="svarintro">
+            <h1
+              style="font-size: clamp(38px, 10.5vw, 72px); margin-top: 26px"
+              id="svartittel"
+            >
+              Svar på invitasjonen
+            </h1>
+            <p style="margin-top: 12px" id="svaringress">
+              Fint om du svarar innan 1. mai, så veit me kor mykje mat me skal
+              lage.
+            </p>
+            <div data-fig class="berre-pc"></div>
+          </div>
+          <!-- Svarskjemaet. Klokkesletta for samkøyring må stemme med programmet over og BUSSAR i app.js. Takkesida og feilmeldingane står i app.js. -->
+          <form id="skjema" class="felt krem" novalidate>
+            <fieldset>
+              <legend>Kjem du?</legend>
+              <div class="val" role="radiogroup">
+                <input type="radio" name="kjem" id="kjem-ja" value="ja" /><label
+                  for="kjem-ja"
+                  >Ja, eg kjem</label
+                >
+                <input
+                  type="radio"
+                  name="kjem"
+                  id="kjem-nei"
+                  value="nei"
+                /><label for="kjem-nei">Nei, dessverre</label>
+              </div>
+              <p class="feil" id="feil-kjem"></p>
+              <p class="nei-melding" id="nei-melding" hidden>
+                Så synd. Skriv namnet ditt, så veit eg at du har svart.
+              </p>
+            </fieldset>
 
-      <!-- Felle for spam-robotar: skjult for folk, skal stå tomt. -->
-      <div class="honning" aria-hidden="true"><label for="nettside">Nettside</label><input type="text" id="nettside" tabindex="-1" autocomplete="off"></div>
-      <button class="knapp send" id="sendknapp">Send svar</button>
-      <p class="feil" id="feil-send" role="alert"></p>
-    </form>
-  </div>
-</section>
+            <fieldset>
+              <legend id="kvenlegend">Kven kjem</legend>
+              <div id="personar"></div>
+              <button class="leggtil" type="button" id="leggtil">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 7v10M7 12h10" /></svg
+                >Legg til følgje
+              </button>
+              <p class="hjelp" style="font-size: 20px">
+                Har du nokon du vil ha med deg? Gjerne ta dei med! (Me har plass
+                til 100)
+              </p>
+            </fieldset>
 
-<!-- Takk: eiga side etter at svaret er sendt. Innhaldet blir laga i app.js (visTakk). -->
-<section id="takk" class="app takkside" hidden>
-  <div class="toppline"><a href="#festen" class="logolenkje"><span class="logo" role="img" aria-label="Daniel 30"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg></span></a><a href="#festen">Til festen</a></div>
-  <div id="takkinnhald" class="takk"></div>
-</section>
+            <fieldset id="fredagfelt" class="berreja">
+              <legend>Kom innom dagen før</legend>
+              <p style="color: var(--mjuk); font-size: 15px">
+                Fredag 28. mai, dagen før festen, er du velkomen innom hjå meg
+                heile dagen, både heime og på galleriet. Heilt uformelt, berre
+                kom som du er. Adressa er Guddalstunet 176, 5472 Seimsfoss.
+              </p>
+              <label class="kryss"
+                ><input type="checkbox" id="opehus" />Eg kjem innom fredag 28.
+                mai</label
+              >
+            </fieldset>
 
-<!-- Gjester -->
-<section id="gjester" class="app" hidden>
-  <div class="toppline"><a href="#festen" class="logolenkje"><span class="logo" role="img" aria-label="Daniel 30"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg></span></a><a href="#festen">Til festen</a></div>
-  <h1 style="font-size:clamp(64px,17vw,104px);margin-top:26px">Kven kjem</h1>
-  <div id="gjesteliste" class="felt krem"></div>
-</section>
+            <fieldset id="sovefelt" class="berreja">
+              <legend>Overnatting</legend>
+              <p style="color: var(--mjuk); font-size: 15px">
+                Kvar har de tenkt å sove? Det hjelper oss å planlegge
+                samkøyringa.
+              </p>
+              <div class="radar">
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-fjord"
+                    value="Rosendal Fjordhotell"
+                  />Rosendal Fjordhotell</label
+                >
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-turist"
+                    value="Turisthotellet"
+                  />Turisthotellet</label
+                >
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-tun"
+                    value="Ønskjer plass på tunet"
+                  />Eg ønskjer plass på tunet</label
+                >
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-telt"
+                    value="Telt i hagen"
+                  />Telt i hagen</label
+                >
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-sjolv"
+                    value="Ordnar sjølv"
+                  />Eg ordnar meg sjølv</label
+                >
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-hjelp"
+                    value="Treng hjelp"
+                  />Ingen av desse passar, eg treng hjelp</label
+                >
+                <label class="kryss"
+                  ><input
+                    type="radio"
+                    name="sove"
+                    id="sove-anna"
+                    value="Anna"
+                  />Anna</label
+                >
+              </div>
+              <div id="soveannafelt" hidden>
+                <label for="soveanna">Kva har du tenkt?</label>
+                <input
+                  type="text"
+                  id="soveanna"
+                  maxlength="120"
+                  placeholder="Til dømes hjå familie i Rosendal"
+                />
+              </div>
+            </fieldset>
 
-<!-- Admin -->
-<section id="admin" class="app brei admin" hidden>
-  <div class="toppline"><a href="#festen" class="logolenkje"><span class="logo" role="img" aria-label="Daniel 30"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg></span></a><a href="#festen">Til festen</a></div>
-  <h1>Gjester</h1>
-  <form id="adminform" novalidate style="max-width:420px">
-    <label for="adminpass">Passord</label>
-    <input type="password" id="adminpass" autocomplete="current-password">
-    <p class="feil" id="adminfeil" role="alert"></p>
-    <button class="knapp" style="margin-top:18px">Logg inn</button>
-  </form>
-  <div id="admininne" hidden>
-  <div class="talrad" id="oppsum"></div>
+            <fieldset id="bussfelt" class="berreja">
+              <legend>Skyss</legend>
+              <p style="color: var(--mjuk); font-size: 15px">
+                Me ønskjer at gjester som kan, køyrer sjølve og tek med seg
+                andre.
+              </p>
+              <h3 style="margin-top: 20px; font-size: 24px">Kan du køyre?</h3>
+              <label class="kryss"
+                ><input type="checkbox" id="koyr-dit" />Eg kan køyre til
+                festen</label
+              >
+              <label class="kryss"
+                ><input type="checkbox" id="koyr-heim" />Eg kan køyre heim om
+                kvelden eller natta</label
+              >
+              <div id="seintfelt" hidden>
+                <label for="seint">Kor seint kan du køyre?</label>
+                <input
+                  type="text"
+                  id="seint"
+                  maxlength="40"
+                  placeholder="t.d. rundt midnatt"
+                />
+              </div>
+              <div id="plassfelt" hidden>
+                <label for="plassar"
+                  >Kor mange ledige plassar har du i bilen?</label
+                >
+                <input
+                  type="text"
+                  id="plassar"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  style="max-width: 140px"
+                />
+              </div>
+              <h3 style="margin-top: 26px; font-size: 24px">Treng du skyss?</h3>
+              <p style="color: var(--mjuk); font-size: 15px">
+                Kryss av for det du treng. Skyss heim ordnar me òg, og kjem
+                tilbake med tider.
+              </p>
+              <ul class="bussar">
+                <li>
+                  <label
+                    ><input type="checkbox" id="b1630" value="16.30" /><time
+                      >16.30</time
+                    ><span>Eg treng skyss til festen</span></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" id="b0030" value="00.30" /><time
+                      >Heim</time
+                    ><span>Eg treng skyss heim</span></label
+                  >
+                </li>
+                <!-- Gammalt val, skjult. Står att så eldre svar med 02.00 ikkje mistar det. -->
+                <li hidden>
+                  <label
+                    ><input type="checkbox" id="b0200" value="02.00" /><time
+                      >02.00</time
+                    ><span>Skyss heim seint</span></label
+                  >
+                </li>
+              </ul>
+            </fieldset>
 
-  <div class="to">
-    <div><h2>Treng skyss</h2><div id="bussliste"></div></div>
-    <div><h2>Kan køyre</h2><ul class="liste" id="sjoforliste"></ul></div>
-    <div><h2>Overnatting</h2><div id="soveliste"></div></div>
-    <div><h2>Innom dagen før</h2><ul class="liste" id="fredagliste"></ul></div>
-    <div><h2>Allergiar</h2><ul class="liste" id="allergiliste"></ul></div>
-    <div><h2>Underhaldning</h2><ul class="liste" id="bidragliste"></ul></div>
-  </div>
+            <!-- Bidrag: underhaldning frå gjestane. Berre synleg når dei svarar ja. -->
+            <fieldset id="bidragfelt" class="berreja">
+              <legend>Vil du bidra med noko?</legend>
+              <p style="color: var(--mjuk); font-size: 15px">
+                Til dømes ein tale, ein song, ein kviss, ein sketsj, lysbilete
+                eller ein tur bak DJ-bordet. Skriv kva du har lyst til, så finn
+                me ein plass til det i kvelden.
+              </p>
+              <label for="bidrag">Kva vil du bidra med?</label>
+              <textarea id="bidrag"></textarea>
+            </fieldset>
 
-  <div class="verktoy">
-    <h2>Alle svar</h2>
-    <div>
-      <button class="lenkje" type="button" id="kopiercsv">Kopier som CSV</button>
-      <a class="knapp kant" href="#svar" id="nygjest">Legg til gjest</a>
-    </div>
-  </div>
-  <p class="status" id="csvstatus" role="status"></p>
-  <div class="tabellboks" id="tabell"></div>
+            <fieldset>
+              <legend>Til slutt</legend>
+              <label for="anna">Noko anna me bør vite?</label>
+              <textarea
+                id="anna"
+                placeholder="Til dømes om du treng hjelp med overnatting"
+              ></textarea>
+            </fieldset>
 
+            <!-- Felle for spam-robotar: skjult for folk, skal stå tomt. -->
+            <div class="honning" aria-hidden="true">
+              <label for="nettside">Nettside</label
+              ><input
+                type="text"
+                id="nettside"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <button class="knapp send" id="sendknapp">Send svar</button>
+            <p class="feil" id="feil-send" role="alert"></p>
+          </form>
+        </div>
+      </section>
 
-  </div>
-</section>
-</main>
+      <!-- Takk: eiga side etter at svaret er sendt. Innhaldet blir laga i app.js (visTakk). -->
+      <section id="takk" class="app takkside" hidden>
+        <div class="toppline">
+          <a href="#festen" class="logolenkje"
+            ><span class="logo" role="img" aria-label="Daniel 30"
+              ><svg viewBox="0 0 200 100" aria-hidden="true">
+                <path class="b1" d="M8 100A92 92 0 0 1 192 100" />
+                <path class="b2" d="M24 100A76 76 0 0 1 176 100" />
+                <path class="b3" d="M40 100A60 60 0 0 1 160 100" />
+                <path
+                  class="b4"
+                  d="M56 100A44 44 0 0 1 144 100"
+                /></svg></span></a
+          ><a href="#festen">Til festen</a>
+        </div>
+        <div id="takkinnhald" class="takk"></div>
+      </section>
 
-<!-- Menyen nedst på mobil og øvst på PC. -->
-<nav class="faner" id="faner" aria-label="Hovudmeny" hidden>
-  <div>
-    <a href="#festen" class="merke logolenkje"><span class="logo" role="img" aria-label="Daniel 30"><svg viewBox="0 0 200 100" aria-hidden="true"><path class="b1" d="M8 100A92 92 0 0 1 192 100"/><path class="b2" d="M24 100A76 76 0 0 1 176 100"/><path class="b3" d="M40 100A60 60 0 0 1 160 100"/><path class="b4" d="M56 100A44 44 0 0 1 144 100"/></svg></span></a>
-    <a href="#festen" data-r="festen"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Festen</a>
-    <a href="#gjester" data-r="gjester"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></svg>Kven kjem</a>
-    <a href="#svar" data-r="svar" class="pille">Meld deg på</a>
-  </div>
-</nav>
+      <!-- Gjester -->
+      <section id="gjester" class="app" hidden>
+        <div class="toppline">
+          <a href="#festen" class="logolenkje"
+            ><span class="logo" role="img" aria-label="Daniel 30"
+              ><svg viewBox="0 0 200 100" aria-hidden="true">
+                <path class="b1" d="M8 100A92 92 0 0 1 192 100" />
+                <path class="b2" d="M24 100A76 76 0 0 1 176 100" />
+                <path class="b3" d="M40 100A60 60 0 0 1 160 100" />
+                <path
+                  class="b4"
+                  d="M56 100A44 44 0 0 1 144 100"
+                /></svg></span></a
+          ><a href="#festen">Til festen</a>
+        </div>
+        <h1 style="font-size: clamp(64px, 17vw, 104px); margin-top: 26px">
+          Kven kjem
+        </h1>
+        <div id="gjesteliste" class="felt krem"></div>
+      </section>
 
-<script src="app.js"></script>
-</body>
+      <!-- Admin -->
+      <section id="admin" class="app brei admin" hidden>
+        <div class="toppline">
+          <a href="#festen" class="logolenkje"
+            ><span class="logo" role="img" aria-label="Daniel 30"
+              ><svg viewBox="0 0 200 100" aria-hidden="true">
+                <path class="b1" d="M8 100A92 92 0 0 1 192 100" />
+                <path class="b2" d="M24 100A76 76 0 0 1 176 100" />
+                <path class="b3" d="M40 100A60 60 0 0 1 160 100" />
+                <path
+                  class="b4"
+                  d="M56 100A44 44 0 0 1 144 100"
+                /></svg></span></a
+          ><a href="#festen">Til festen</a>
+        </div>
+        <h1>Gjester</h1>
+        <form id="adminform" novalidate style="max-width: 420px">
+          <label for="adminpass">Passord</label>
+          <input
+            type="password"
+            id="adminpass"
+            autocomplete="current-password"
+          />
+          <p class="feil" id="adminfeil" role="alert"></p>
+          <button class="knapp" style="margin-top: 18px">Logg inn</button>
+        </form>
+        <div id="admininne" hidden>
+          <div class="talrad" id="oppsum"></div>
+
+          <div class="to">
+            <div>
+              <h2>Treng skyss</h2>
+              <div id="bussliste"></div>
+            </div>
+            <div>
+              <h2>Kan køyre</h2>
+              <ul class="liste" id="sjoforliste"></ul>
+            </div>
+            <div>
+              <h2>Overnatting</h2>
+              <div id="soveliste"></div>
+            </div>
+            <div>
+              <h2>Innom dagen før</h2>
+              <ul class="liste" id="fredagliste"></ul>
+            </div>
+            <div>
+              <h2>Allergiar</h2>
+              <ul class="liste" id="allergiliste"></ul>
+            </div>
+            <div>
+              <h2>Underhaldning</h2>
+              <ul class="liste" id="bidragliste"></ul>
+            </div>
+          </div>
+
+          <div class="verktoy">
+            <h2>Alle svar</h2>
+            <div>
+              <button class="lenkje" type="button" id="kopiercsv">
+                Kopier som CSV
+              </button>
+              <a class="knapp kant" href="#svar" id="nygjest">Legg til gjest</a>
+            </div>
+          </div>
+          <p class="status" id="csvstatus" role="status"></p>
+          <div class="tabellboks" id="tabell"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Menyen nedst på mobil og øvst på PC. -->
+    <nav class="faner" id="faner" aria-label="Hovudmeny" hidden>
+      <div>
+        <a href="#festen" class="merke logolenkje"
+          ><span class="logo" role="img" aria-label="Daniel 30"
+            ><svg viewBox="0 0 200 100" aria-hidden="true">
+              <path class="b1" d="M8 100A92 92 0 0 1 192 100" />
+              <path class="b2" d="M24 100A76 76 0 0 1 176 100" />
+              <path class="b3" d="M40 100A60 60 0 0 1 160 100" />
+              <path class="b4" d="M56 100A44 44 0 0 1 144 100" /></svg></span
+        ></a>
+        <a href="#festen" data-r="festen"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 11 12 4l9 7" />
+            <path d="M5 10v10h14V10" />
+            <path d="M10 20v-6h4v6" /></svg
+          >Festen</a
+        >
+        <a href="#gjester" data-r="gjester"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3.2" />
+            <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+            <circle cx="17" cy="9" r="2.5" />
+            <path d="M16 14.2c2.8.2 5 2.6 5 5.8" /></svg
+          >Kven kjem</a
+        >
+        <a href="#svar" data-r="svar" class="pille">Meld deg på</a>
+      </div>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
 </html>
