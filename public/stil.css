@@ -2924,3 +2924,199 @@ label {
 @media (prefers-reduced-motion: reduce) {
   .trykkmeg { animation: none; }
 }
+
+/* ---------- Reise: reiseplan per by ---------- */
+.reise-byar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 24px;
+}
+.reise-byar button {
+  border: 2px solid var(--morkbrun);
+  background: transparent;
+  color: var(--morkbrun);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.reise-byar button[aria-pressed="true"] {
+  background: var(--morkbrun);
+  color: var(--gul);
+}
+.reise-plan {
+  display: grid;
+  gap: 18px;
+}
+.reise-plan[hidden] {
+  display: none;
+}
+.etappe {
+  background: var(--morkbrun);
+  color: var(--krem);
+  border-radius: 26px;
+  padding: 22px 24px 24px;
+}
+.etappe-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.etappe-topp h3 {
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0;
+}
+.etappe-topp .total {
+  font-family: var(--disp);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gul);
+  font-variant-numeric: tabular-nums;
+}
+.kjede {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.stopp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.stopp .prikk {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--krem);
+  margin-left: 17px;
+  flex: none;
+}
+.stopp.mal .prikk {
+  width: 56px;
+  height: 28px;
+  margin-left: 0;
+  border-radius: 56px 56px 0 0;
+  background: radial-gradient(circle at 50% 100%, transparent 0 9px, var(--oransje) 9px 13px, var(--krem) 13px 17px, var(--rosa) 17px 22px, var(--gul) 22px 27px, transparent 27px);
+}
+.leg {
+  position: relative;
+  margin-left: 25px;
+  height: 58px;
+  padding-left: 24px;
+  display: flex;
+  align-items: center;
+}
+.leg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--rosa);
+}
+.leg.buss::before {
+  background: var(--gul);
+}
+.leg.bat::before {
+  background: repeating-linear-gradient(180deg, var(--krem) 0 6px, transparent 6px 14px);
+}
+.leg.fly::before {
+  width: 3px;
+  left: 1px;
+  background: repeating-linear-gradient(180deg, var(--fersken) 0 3px, transparent 3px 9px);
+}
+.leg .chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.leg .chip svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--krem);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vekk {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.reise-meir {
+  margin-top: 22px;
+}
+@media (min-width: 700px) {
+  .kjede {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .stopp {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 8px;
+    width: 104px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .stopp .prikk {
+    margin: 0;
+  }
+  .leg {
+    flex: 1 1 90px;
+    min-width: 90px;
+    height: auto;
+    margin: -30px 0 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .leg::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 6px;
+    margin-top: -3px;
+  }
+  .leg.bat::before {
+    background: repeating-linear-gradient(90deg, var(--krem) 0 6px, transparent 6px 14px);
+  }
+  .leg.fly::before {
+    left: 0;
+    width: auto;
+    height: 3px;
+    margin-top: -1.5px;
+    background: repeating-linear-gradient(90deg, var(--fersken) 0 3px, transparent 3px 9px);
+  }
+  .leg .chip {
+    background: var(--morkbrun);
+    padding: 2px 10px;
+  }
+}

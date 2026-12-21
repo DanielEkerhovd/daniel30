@@ -114,6 +114,124 @@
   </div>
   </div>
 
+  <!-- Reise: korleis gjestene kjem seg hit frå Bergen, Stavanger og Oslo.
+       Kvar rute er ein <article class="etappe">. Kjeda er stopp (li.stopp) og etappar (li.leg) annankvar.
+       Etappetypar: bat, bil, buss, fly. Siste stopp har class="stopp mal" (regnbogen). -->
+  <div class="felt gul reise">
+  <h2>Reise</h2>
+  <p class="ingress">Slik kjem du deg til Guddalstunet, heilt fram til låven. Vel kvar du reiser frå. Tidene er omtrentlege, og rutetidene for mai kjem seinare, så sjekk <a href="https://entur.no" target="_blank" rel="noopener">Entur</a> før du reiser.</p>
+  <div class="reise-byar" role="group" aria-label="Kvar reiser du frå?">
+    <button type="button" data-by="bergen" aria-pressed="true">Frå Bergen</button>
+    <button type="button" data-by="stavanger" aria-pressed="false">Frå Stavanger</button>
+    <button type="button" data-by="oslo" aria-pressed="false">Frå Oslo</button>
+  </div>
+  <div class="reise-plan" data-by="bergen">
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Hurtigbåten</h3><span class="total">2 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Strandkaien</span></li>
+        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>2 t</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Rosendal kai</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>10 min</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Bil gjennom Hardanger</h3><span class="total">3 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Bergen</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>1 t 15</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Tørvikbygd</span></li>
+        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ferje</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Jondal</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>1 t</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+  </div>
+  <div class="reise-plan" data-by="stavanger" hidden>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Bil</h3><span class="total">4 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Stavanger</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>2 t + ferje</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Stord</span></li>
+        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ferje</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Ranavik</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>50 min</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Fly og hurtigbåt</h3><span class="total">3–4 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Sola</span></li>
+        <li class="leg fly"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg><span class="vekk">Fly: </span>35 min</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Flesland</span></li>
+        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ca. 1,5 t</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Rosendal kai</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>10 min</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Buss</h3><span class="total">5 t +</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Stavanger</span></li>
+        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>Kystbussen</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Stord</span></li>
+        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>buss og ferje</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+  </div>
+  <div class="reise-plan" data-by="oslo" hidden>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Fly og hurtigbåt</h3><span class="total">4 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Gardermoen</span></li>
+        <li class="leg fly"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg><span class="vekk">Fly: </span>50 min</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Flesland</span></li>
+        <li class="leg bat"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/></svg><span class="vekk">Båt: </span>ca. 1,5 t</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Rosendal kai</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>10 min</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Fly til Stord (ikkje laurdag)</h3><span class="total">3 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Gardermoen</span></li>
+        <li class="leg fly"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-20-6 4 6z"/></svg><span class="vekk">Fly: </span>1 t</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Stord</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>1,5 t</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Bil over Haukeli</h3><span class="total">7 t</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Oslo</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>5 t 45</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Odda</span></li>
+        <li class="leg bil"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/></svg><span class="vekk">Bil: </span>1 t</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Guddalstunet</span></li>
+      </ol>
+    </article>
+    <article class="etappe">
+      <div class="etappe-topp"><h3>Buss</h3><span class="total">9 t +</span></div>
+      <ol class="kjede">
+        <li class="stopp"><span class="prikk"></span><span>Oslo</span></li>
+        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>Haukeliekspressen</span></li>
+        <li class="stopp"><span class="prikk"></span><span>Odda</span></li>
+        <li class="leg buss"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M7 18v3M17 18v3"/></svg><span class="vekk">Buss: </span>1 t</span></li>
+        <li class="stopp mal"><span class="prikk"></span><span>Rosendal</span></li>
+      </ol>
+    </article>
+  </div>
+  <p class="reise-meir"><b>Parkering:</b> Det er stor parkering nedanfor låven. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Guddalstunet%20176%2C%205472%20Seimsfoss" target="_blank" rel="noopener">Finn vegen i Google Maps</a>, og sjå rutetidene for <a href="https://www.rodne.no" target="_blank" rel="noopener">hurtigbåten hjå Rødne</a>.</p>
+  </div>
+
   <!-- Overnatting: hotell og lenkjer. Svaralternativa ligg i svarskjemaet lenger ned og i SOVE i app.js. -->
   <div class="felt krem">
   <h2>Overnatting</h2>
@@ -151,35 +269,6 @@
       <div class="handlingar"><a class="handl" href="#svar" data-forval="sove-telt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sei frå at du vil telte</a></div>
     </article>
   </div>
-  </div>
-  </div>
-
-  <!-- Reise: korleis gjestene kjem seg til Rosendal frå Bergen, Stavanger og Oslo. -->
-  <div class="felt brun reise">
-  <h2>Reise</h2>
-  <p class="ingress">Guddalstunet ligg like ved Rosendal i Kvinnherad. Slik kjem du deg hit frå Bergen, Stavanger og Oslo. Rutetidene for mai er ikkje klare enno, så sjekk reisa di på Entur når det nærmar seg.</p>
-  <div class="val-liste tre">
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M7 18v3M17 18v3"/></svg><h3>Båt og buss</h3></div>
-      <p><b>Frå Bergen:</b> Hurtigbåten (Hardangerfjordekspressen) går frå Strandkaiterminalen til Rosendal på om lag 2 timar. Han stoppar òg på Flesland og i Os.</p>
-      <p><b>Frå Oslo:</b> Haukeliekspressen til Odda, og buss vidare til Rosendal gjennom Folgefonntunnelen.</p>
-      <p><b>Frå Stavanger:</b> Kystbussen til Stord, og buss og ferje vidare. Rekn med 5 timar eller meir.</p>
-      <div class="handlingar"><a class="handl" href="https://entur.no" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v6H4V6h6"/></svg>Finn reise på Entur</a><a class="handl" href="https://www.rodne.no" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v6H4V6h6"/></svg>Hurtigbåten</a></div>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="16" r="1.5"/><circle cx="17" cy="16" r="1.5"/></svg><h3>Bil</h3></div>
-      <p><b>Frå Bergen:</b> Om lag 3 timar. Anten gjennom Hardanger med ferja Tørvikbygd–Jondal, eller sørover med ferjene Halhjem–Sandvikvåg og Skjersholmane–Ranavik.</p>
-      <p><b>Frå Stavanger:</b> Om lag 4 timar, med ferje over Boknafjorden og Skjersholmane–Ranavik.</p>
-      <p><b>Frå Oslo:</b> Om lag 7 timar over Haukeli til Odda, og gjennom Folgefonntunnelen til Rosendal.</p>
-      <p>Det er stor parkering nedanfor låven.</p>
-      <div class="handlingar"><a class="handl" href="https://www.google.com/maps/dir/?api=1&amp;destination=Guddalstunet%20176%2C%205472%20Seimsfoss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Vegbeskriving</a></div>
-    </article>
-    <article class="opt">
-      <div class="opt-topp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><h3>Fly</h3></div>
-      <p><b>Til Bergen:</b> Det går fly frå både Oslo og Stavanger. Hurtigbåten til Rosendal stoppar på Flesland kai, ikkje langt frå flyplassen.</p>
-      <p><b>Til Stord:</b> Fly frå Oslo, men ikkje på laurdagar, så då kjem du fredag. Frå Stord er det om lag 1,5 time med bil og ferje til Rosendal.</p>
-      <p>Flyg du til Stord, er det lurt å leige bil eller samkøyre med nokon.</p>
-    </article>
   </div>
   </div>
 

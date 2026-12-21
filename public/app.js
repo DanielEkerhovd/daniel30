@@ -807,3 +807,13 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
   };
   sjekk();
 }
+// Reise: byte reiseplan etter kva by gjesten reiser frå.
+{
+  const g = document.querySelector(".reise-byar");
+  g?.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".reise-plan").forEach((p) => (p.hidden = p.dataset.by !== b.dataset.by));
+  });
+}

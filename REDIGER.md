@@ -17,6 +17,7 @@ I `index.html` står det ein kort kommentar (`<!-- ... -->`) over kvar del, til 
 - **Kvelden:** festprogrammet laurdag med klokkeslett og kalenderknappar.
 - **Kom innom dagen før:** fredag 28. mai, gul boks til høgre for Kvelden (under på mobil).
 - **Overnatting, Skyss, Mat og drikke, Underhaldning:** kvar sin del.
+- **Reise:** mellom Kvelden og Overnatting. Éin `<div class="reise-plan" data-by="...">` per by (Bergen, Stavanger, Oslo), og kvar rute er eit `<article class="etappe">`. Kjeda er stopp (`li.stopp`) og etappar (`li.leg bil|buss|bat|fly`) annankvar; siste stopp har `class="stopp mal"`. Ny by: legg til ein knapp i `reise-byar` med same `data-by`.
 - **Tema og adresse:** i bandet rett under toppen (`class="felt rosa temastad"`).
 - **Ingen gåver:** øvst i svarskjemaet, i same avsnitt som svarfristen.
 - **Underhaldning:** kort for karaoke, DJ-bord og «Bidra sjølv». Kopier eit `<article>` om du vil leggje til meir.
